@@ -7,9 +7,11 @@
 // Formulário
 export * from './lib/components/autocomplete/autocomplete';
 export * from './lib/components/checkbox/checkbox';
+export * from './lib/components/date-range-picker/date-range-picker';
 export * from './lib/components/field/field';
 export * from './lib/components/fieldset/fieldset';
 export * from './lib/components/input/input';
+export * from './lib/components/input-date/input-date';
 export * from './lib/components/input-file/input-file';
 export * from './lib/components/input-number/input-number';
 export * from './lib/components/input-password/input-password';

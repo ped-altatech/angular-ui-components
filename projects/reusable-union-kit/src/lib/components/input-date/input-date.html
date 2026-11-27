@@ -1,0 +1,25 @@
+<ui-field
+  [id]="id()"
+  [label]="label()"
+  [required]="required()"
+  [errors]="displayedErrors()"
+  [showErrors]="showErrors()"
+>
+  <input
+    class="input"
+    type="text"
+    inputmode="numeric"
+    maxlength="10"
+    [id]="id()"
+    [name]="name()"
+    [value]="displayValue()"
+    [placeholder]="placeholder()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [attr.aria-invalid]="showErrors()"
+    [attr.aria-describedby]="describedBy()"
+    (input)="onChange($event)"
+    (blur)="onBlur()"
+  />
+</ui-field>
