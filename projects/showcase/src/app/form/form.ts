@@ -16,12 +16,15 @@ import {
 } from '@angular/forms/signals';
 import {
   AutocompleteOption,
+  DateRange,
   UiAutocomplete,
   UiButton,
   UiCheckbox,
   UiCopyTextButton,
+  UiDateRangePicker,
   UiFieldset,
   UiInput,
+  UiInputDate,
   UiInputFile,
   UiInputNumber,
   UiInputPassword,
@@ -36,6 +39,8 @@ interface Cadastro {
   email: string;
   telefone: string;
   idade: number | null;
+  nascimento: string;
+  periodo: DateRange;
   estado: string | null;
   cidade: string | null;
   convite: string;
@@ -51,6 +56,8 @@ const INICIAL: Cadastro = {
   email: '',
   telefone: '',
   idade: null,
+  nascimento: '',
+  periodo: { startDate: null, endDate: null },
   estado: null,
   cidade: null,
   convite: 'CONVITE-2026-UI',
@@ -86,8 +93,10 @@ const CIDADES: Record<string, string[]> = {
     UiButton,
     UiCheckbox,
     UiCopyTextButton,
+    UiDateRangePicker,
     UiFieldset,
     UiInput,
+    UiInputDate,
     UiInputFile,
     UiInputNumber,
     UiInputPassword,
@@ -134,6 +143,12 @@ const CIDADES: Record<string, string[]> = {
             hint="Entre 18 e 120 anos."
             [formField]="cadastro.idade"
           />
+          <ui-input-date
+            id="nascimento"
+            label="Data de nascimento"
+            [allowPastDates]="true"
+            [formField]="cadastro.nascimento"
+          />
         </div>
       </ui-fieldset>
 
@@ -159,6 +174,16 @@ const CIDADES: Record<string, string[]> = {
             (searchChange)="buscarCidade($event)"
           />
         </div>
+      </ui-fieldset>
+
+      <ui-fieldset title="Período de disponibilidade">
+        <ui-date-range-picker
+          id="periodo"
+          class="periodo-personalizado"
+          label="Datas disponíveis"
+          hint="Escolha primeiro a data inicial e depois a data final."
+          [formField]="cadastro.periodo"
+        />
       </ui-fieldset>
 
       <ui-fieldset title="Acesso" description="Crie uma senha para entrar na plataforma.">
@@ -244,6 +269,12 @@ const CIDADES: Record<string, string[]> = {
     }
   `,
   styles: `
+    .periodo-personalizado {
+      --ui-date-range-picker-border-radius: 6px;
+      --ui-date-range-picker-selected-background: var(--b8);
+      --ui-date-range-picker-focus-color: var(--b8);
+    }
+
     .inline-field {
       display: flex;
       align-items: flex-start;
@@ -290,9 +321,18 @@ export class FormComponent {
       min(p.idade, 18, { message: 'É preciso ter pelo menos 18 anos.' });
       max(p.idade, 120, { message: 'Confira a idade informada.' });
 
+      required(p.nascimento, { message: 'Informe sua data de nascimento.' });
+
       required(p.estado, { message: 'Selecione o estado.' });
       required(p.cidade, { message: 'Selecione a cidade.' });
       disabled(p.cidade, { when: ({ valueOf }) => valueOf(p.estado) === null });
+
+      validate(p.periodo, ({ value }) => {
+        const { startDate, endDate } = value();
+        return startDate && endDate
+          ? undefined
+          : { kind: 'periodoIncompleto', message: 'Selecione as datas de início e fim.' };
+      });
 
       readonly(p.convite);
 

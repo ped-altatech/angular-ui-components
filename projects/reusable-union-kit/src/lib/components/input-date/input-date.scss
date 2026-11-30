@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.input {
+  box-sizing: border-box;
+  width: var(--ui-input-date-width, 100%);
+  min-width: 0;
+  height: var(--ui-input-date-height, 40px);
+  padding: var(--ui-input-date-padding, 8px 12px);
+  border: var(--ui-input-date-border, 1px solid var(--b3, #767676));
+  border-radius: var(--ui-input-date-border-radius, 10px);
+  background: var(--ui-input-date-background, var(--b-white, #fff));
+  color: var(--ui-input-date-color, var(--c8, #202124));
+  font-family: var(--ui-input-date-font-family, inherit);
+  font-size: var(--ui-input-date-font-size, 14px);
+
+  &::placeholder {
+    color: var(--ui-input-date-placeholder-color, var(--c7, #666));
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--ui-input-date-hover-border-color, var(--b6, #4d4d4d));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-input-date-focus-color, var(--b10, #1769aa));
+    outline-offset: 2px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--ui-input-date-error-color, var(--erro, #b3261e));
+    background: var(--ui-input-date-error-background, var(--bg-erro, transparent));
+  }
+
+  &:disabled {
+    background: var(--ui-input-date-disabled-background, var(--b0, #f2f2f2));
+    color: var(--ui-input-date-disabled-color, var(--c7, #595959));
+    cursor: not-allowed;
+  }
+
+  &[readonly] {
+    background: var(--ui-input-date-readonly-background, var(--b0, #f7f7f7));
+  }
+}

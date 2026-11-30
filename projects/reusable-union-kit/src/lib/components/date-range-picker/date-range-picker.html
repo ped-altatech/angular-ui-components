@@ -1,0 +1,100 @@
+<ui-field
+  [id]="id()"
+  [label]="label()"
+  [hint]="hint()"
+  [required]="required()"
+  [errors]="errors()"
+  [showErrors]="showErrors()"
+>
+  <div class="date-picker" #pickerContainer>
+    <button
+      class="date-trigger"
+      type="button"
+      [id]="id()"
+      [disabled]="disabled()"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="showCalendar()"
+      [attr.aria-controls]="id() + '-calendar'"
+      [attr.aria-invalid]="showErrors()"
+      [attr.aria-describedby]="describedBy()"
+      (click)="toggleCalendar()"
+    >
+      @switch (rangeState()) {
+        @case ('empty') {
+          <span class="placeholder">{{ placeholder() }}</span>
+        }
+        @case ('start-selected') {
+          <span>{{ formatDate(value().startDate!) }}</span>
+        }
+        @case ('complete') {
+          <span>{{ formatDate(value().startDate!) }} - {{ formatDate(value().endDate!) }}</span>
+        }
+      }
+    </button>
+
+    @if (showCalendar()) {
+      <div
+        class="calendar-popup"
+        role="dialog"
+        [id]="id() + '-calendar'"
+        [attr.aria-label]="'Calendário: ' + label()"
+      >
+        <div class="calendar-header">
+          <button
+            class="month-button"
+            type="button"
+            aria-label="Mês anterior"
+            (click)="handlePrevMonth()"
+          >
+            ‹
+          </button>
+          <span class="month-label">{{ monthLabel() }}</span>
+          <button
+            class="month-button"
+            type="button"
+            aria-label="Próximo mês"
+            (click)="handleNextMonth()"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          @for (day of dayOfWeek; track day.id) {
+            <span>{{ day.abbreviation }}</span>
+          }
+        </div>
+
+        <div class="calendar-grid" role="group" [attr.aria-label]="monthLabel()">
+          @for (empty of emptyDays(); track $index) {
+            <span class="empty" role="presentation"></span>
+          }
+
+          @for (day of daysArray(); track day) {
+            <button
+              class="day"
+              type="button"
+              [class.selected]="isSelected(day)"
+              [class.in-range]="isInRange(day)"
+              [attr.aria-pressed]="isSelected(day)"
+              [attr.aria-label]="formatDate(dateForDay(day))"
+              [disabled]="disabled() || readonly()"
+              (click)="handleDateSelect(day)"
+            >
+              {{ day }}
+            </button>
+          }
+        </div>
+
+        <button
+          class="button-clear"
+          type="button"
+          [disabled]="disabled() || readonly()"
+          (click)="clearDate()"
+        >
+          Limpar
+        </button>
+      </div>
+    }
+  </div>
+</ui-field>
