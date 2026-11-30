@@ -1,6 +1,6 @@
 import { FormCheckboxControl, FormValueControl, ValidationError } from "@angular/forms/signals";
 import * as i0 from "@angular/core";
-import { TemplateRef } from "@angular/core";
+import { ElementRef, TemplateRef } from "@angular/core";
 export interface AutocompleteOption {
   label: string;
   value: string;
@@ -245,6 +245,112 @@ export declare class UiCheckbox implements FormCheckboxControl {
     "touch": "touch";
   }, never, never, true, never>;
 }
+export interface DateRange {
+  startDate: Date | null;
+  endDate: Date | null;
+}
+type DateRangeState = 'empty' | 'start-selected' | 'complete';
+export declare class UiDateRangePicker implements FormValueControl<DateRange> {
+  readonly id: import("@angular/core").InputSignal<string>;
+  readonly label: import("@angular/core").InputSignal<string>;
+  readonly hint: import("@angular/core").InputSignal<string>;
+  readonly placeholder: import("@angular/core").InputSignal<string>;
+  readonly disabled: import("@angular/core").InputSignal<boolean>;
+  readonly readonly: import("@angular/core").InputSignal<boolean>;
+  readonly required: import("@angular/core").InputSignal<boolean>;
+  readonly invalid: import("@angular/core").InputSignal<boolean>;
+  readonly touched: import("@angular/core").InputSignal<boolean>;
+  readonly errors: import("@angular/core").InputSignal<readonly ValidationError[]>;
+  readonly value: import("@angular/core").ModelSignal<DateRange>;
+  readonly touch: import("@angular/core").OutputEmitterRef<void>;
+  readonly showCalendar: import("@angular/core").WritableSignal<boolean>;
+  readonly currentMonth: import("@angular/core").WritableSignal<Date>;
+  readonly pickerContainer: import("@angular/core").Signal<ElementRef<HTMLElement> | undefined>;
+  readonly dayOfWeek: {
+    id: number;
+    abbreviation: string;
+  }[];
+  readonly monthLabel: import("@angular/core").Signal<string>;
+  readonly rangeState: import("@angular/core").Signal<DateRangeState>;
+  readonly daysInMonth: import("@angular/core").Signal<number>;
+  readonly firstDay: import("@angular/core").Signal<number>;
+  readonly emptyDays: import("@angular/core").Signal<unknown[]>;
+  readonly daysArray: import("@angular/core").Signal<number[]>;
+  readonly showErrors: import("@angular/core").Signal<boolean>;
+  readonly describedBy: import("@angular/core").Signal<string | null>;
+  toggleCalendar(): void;
+  handlePrevMonth(): void;
+  handleNextMonth(): void;
+  handleDateSelect(day: number): void;
+  isSelected(day: number): boolean;
+  isInRange(day: number): boolean;
+  formatDate(date: Date): string;
+  clearDate(): void;
+  onClickOutside(event: Event): void;
+  dateForDay(day: number): Date;
+  private closeCalendar;
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiDateRangePicker, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiDateRangePicker, "ui-date-range-picker", never, {
+    "id": {
+      "alias": "id";
+      "required": true;
+      "isSignal": true;
+    };
+    "label": {
+      "alias": "label";
+      "required": true;
+      "isSignal": true;
+    };
+    "hint": {
+      "alias": "hint";
+      "required": false;
+      "isSignal": true;
+    };
+    "placeholder": {
+      "alias": "placeholder";
+      "required": false;
+      "isSignal": true;
+    };
+    "disabled": {
+      "alias": "disabled";
+      "required": false;
+      "isSignal": true;
+    };
+    "readonly": {
+      "alias": "readonly";
+      "required": false;
+      "isSignal": true;
+    };
+    "required": {
+      "alias": "required";
+      "required": false;
+      "isSignal": true;
+    };
+    "invalid": {
+      "alias": "invalid";
+      "required": false;
+      "isSignal": true;
+    };
+    "touched": {
+      "alias": "touched";
+      "required": false;
+      "isSignal": true;
+    };
+    "errors": {
+      "alias": "errors";
+      "required": false;
+      "isSignal": true;
+    };
+    "value": {
+      "alias": "value";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {
+    "value": "valueChange";
+    "touch": "touch";
+  }, never, never, true, never>;
+}
 export declare class UiField {
   readonly id: import("@angular/core").InputSignal<string>;
   readonly label: import("@angular/core").InputSignal<string>;
@@ -403,6 +509,104 @@ export declare class UiInput implements FormValueControl<string | null> {
     };
     "autocomplete": {
       "alias": "autocomplete";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {
+    "value": "valueChange";
+    "touch": "touch";
+  }, never, never, true, never>;
+}
+export declare class UiInputDate implements FormValueControl<string | null> {
+  readonly value: import("@angular/core").ModelSignal<string | null>;
+  readonly touched: import("@angular/core").InputSignal<boolean>;
+  readonly touch: import("@angular/core").OutputEmitterRef<void>;
+  readonly disabled: import("@angular/core").InputSignal<boolean>;
+  readonly readonly: import("@angular/core").InputSignal<boolean>;
+  readonly invalid: import("@angular/core").InputSignal<boolean>;
+  readonly required: import("@angular/core").InputSignal<boolean>;
+  readonly errors: import("@angular/core").InputSignal<readonly ValidationError[]>;
+  readonly name: import("@angular/core").InputSignal<string>;
+  readonly label: import("@angular/core").InputSignal<string>;
+  readonly id: import("@angular/core").InputSignal<string>;
+  readonly placeholder: import("@angular/core").InputSignal<string>;
+  readonly allowPastDates: import("@angular/core").InputSignal<boolean>;
+  readonly error: import("@angular/core").InputSignal<string | undefined>;
+  readonly displayValue: import("@angular/core").WritableSignal<string>;
+  readonly dateError: import("@angular/core").WritableSignal<string | null>;
+  readonly displayedErrors: import("@angular/core").Signal<ValidationError[]>;
+  readonly showErrors: import("@angular/core").Signal<boolean>;
+  readonly describedBy: import("@angular/core").Signal<string | null>;
+  constructor();
+  onChange(event: Event): void;
+  onBlur(): void;
+  private formatValue;
+  private parseDisplayDate;
+  private todayStart;
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiInputDate, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiInputDate, "ui-input-date", never, {
+    "value": {
+      "alias": "value";
+      "required": false;
+      "isSignal": true;
+    };
+    "touched": {
+      "alias": "touched";
+      "required": false;
+      "isSignal": true;
+    };
+    "disabled": {
+      "alias": "disabled";
+      "required": false;
+      "isSignal": true;
+    };
+    "readonly": {
+      "alias": "readonly";
+      "required": false;
+      "isSignal": true;
+    };
+    "invalid": {
+      "alias": "invalid";
+      "required": false;
+      "isSignal": true;
+    };
+    "required": {
+      "alias": "required";
+      "required": false;
+      "isSignal": true;
+    };
+    "errors": {
+      "alias": "errors";
+      "required": false;
+      "isSignal": true;
+    };
+    "name": {
+      "alias": "name";
+      "required": false;
+      "isSignal": true;
+    };
+    "label": {
+      "alias": "label";
+      "required": true;
+      "isSignal": true;
+    };
+    "id": {
+      "alias": "id";
+      "required": true;
+      "isSignal": true;
+    };
+    "placeholder": {
+      "alias": "placeholder";
+      "required": false;
+      "isSignal": true;
+    };
+    "allowPastDates": {
+      "alias": "allowPastDates";
+      "required": false;
+      "isSignal": true;
+    };
+    "error": {
+      "alias": "error";
       "required": false;
       "isSignal": true;
     };
@@ -600,7 +804,7 @@ export declare class UiInputNumber implements FormValueControl<number | null> {
   protected readonly showErrors: import("@angular/core").Signal<boolean>;
   protected readonly describedBy: import("@angular/core").Signal<string | null>;
   /** Teclado do celular: só números ou números com vírgula. */
-  protected readonly inputMode: import("@angular/core").Signal<"decimal" | "numeric">;
+  protected readonly inputMode: import("@angular/core").Signal<"numeric" | "decimal">;
   handleInput(event: Event): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<UiInputNumber, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<UiInputNumber, "ui-input-number", never, {
@@ -1423,7 +1627,6 @@ export declare class UiBanner {
   readonly imgAlt: import("@angular/core").InputSignal<string>;
   readonly imgWidth: import("@angular/core").InputSignal<number>;
   readonly imgHeight: import("@angular/core").InputSignal<number>;
-  /** Ative apenas quando o banner estiver acima da dobra (LCP). */
   readonly imgPriority: import("@angular/core").InputSignal<boolean>;
   readonly buttonClick: import("@angular/core").OutputEmitterRef<void>;
   static ɵfac: i0.ɵɵFactoryDeclaration<UiBanner, never>;
