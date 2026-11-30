@@ -23,7 +23,7 @@ const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
   host: { '[attr.id]': 'null' },
 })
 export class UiInputDate implements FormValueControl<string | null> {
-  // teste
+  // testee
   readonly value = model<string | null>('');
   readonly touched = input<boolean>(false);
   readonly touch = output<void>();
