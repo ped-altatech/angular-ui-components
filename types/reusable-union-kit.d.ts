@@ -1330,7 +1330,7 @@ export declare class UiBreadcrumbTable {
     "itemSelected": "itemSelected";
   }, never, never, true, never>;
 }
-export type UiButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type UiButtonVariant = 'primary' | 'secondary' | 'ghost' | 'expand';
 export type UiButtonSize = 'sm' | 'md' | 'lg';
 export declare class UiButton {
   readonly variant: import("@angular/core").InputSignal<UiButtonVariant>;
@@ -2039,6 +2039,64 @@ export declare class UiTable<T> {
     "action": "action";
     "rowToggle": "rowToggle";
   }, ["detail", "cellTemplates"], never, true, never>;
+}
+interface CardAction {
+  id: string;
+  visible: boolean;
+  label: string;
+  name: string;
+  run: () => void;
+}
+export declare class Card {
+  readonly informative: import("@angular/core").InputSignal<{
+    title: string;
+    description: string | Date | number;
+  }[]>;
+  readonly imgExpandBtn: import("@angular/core").InputSignal<{
+    open: string;
+    closed: string;
+  }>;
+  readonly status: import("@angular/core").InputSignal<{
+    title: string;
+    style: string;
+  } | undefined>;
+  readonly actions: import("@angular/core").InputSignal<CardAction[]>;
+  readonly selectedActionId: import("@angular/core").InputSignal<string | null>;
+  readonly actionSelected: import("@angular/core").OutputEmitterRef<string>;
+  protected readonly open: import("@angular/core").WritableSignal<boolean>;
+  protected readonly visibleActions: import("@angular/core").Signal<CardAction[]>;
+  protected toggleOpen(): void;
+  protected selectAction(action: CardAction): void;
+  static ɵfac: i0.ɵɵFactoryDeclaration<Card, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<Card, "ui-card", never, {
+    "informative": {
+      "alias": "informative";
+      "required": true;
+      "isSignal": true;
+    };
+    "imgExpandBtn": {
+      "alias": "imgExpandBtn";
+      "required": true;
+      "isSignal": true;
+    };
+    "status": {
+      "alias": "status";
+      "required": false;
+      "isSignal": true;
+    };
+    "actions": {
+      "alias": "actions";
+      "required": true;
+      "isSignal": true;
+    };
+    "selectedActionId": {
+      "alias": "selectedActionId";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {
+    "actionSelected": "actionSelected";
+  }, never, ["*"], true, never>;
 }
 export interface UiAuthLayoutImage {
   src: string;

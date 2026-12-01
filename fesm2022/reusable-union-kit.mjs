@@ -4351,6 +4351,7 @@ var UiButton = class UiButton {
 				"class.ui-button-primary": "variant() === 'primary'",
 				"class.ui-button-secondary": "variant() === 'secondary'",
 				"class.ui-button-ghost": "variant() === 'ghost'",
+				"class.ui-button-expand": "variant() === 'expand'",
 				"class.ui-button-sm": "size() === 'sm'",
 				"class.ui-button-lg": "size() === 'lg'"
 			},
@@ -4358,7 +4359,7 @@ var UiButton = class UiButton {
 		},
 		ngImport: i0,
 		template: "<ng-content />\r\n",
-		styles: [":host{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:var(--ui-button-height, 40px);padding:var(--ui-button-padding, 0 20px);border:var(--ui-button-border-width, 1px) solid transparent;border-radius:var(--ui-button-border-radius, 10px);font-family:var(--ui-button-font-family, inherit);font-size:var(--ui-button-font-size, 14px);font-weight:var(--ui-button-font-weight, 600);line-height:1;text-decoration:none;cursor:pointer;transition:background-color .12s ease,border-color .12s ease,color .12s ease}:host(.ui-button-primary){background:var(--ui-button-primary-background, var(--b8, #335cd6));color:var(--ui-button-primary-color, #fff)}:host(.ui-button-primary):hover:not(:disabled){background:var(--ui-button-primary-hover-background, var(--b11, #213b89))}:host(.ui-button-secondary){border-color:var(--ui-button-secondary-border-color, var(--b4, #b5c6f9));background:var(--ui-button-secondary-background, var(--b-white, #fff));color:var(--ui-button-secondary-color, var(--b10, #335cd6))}:host(.ui-button-secondary):hover:not(:disabled){background:var(--ui-button-secondary-hover-background, var(--b1, #e7ecff))}:host(.ui-button-ghost){background:transparent;color:var(--ui-button-ghost-color, var(--b10, #335cd6))}:host(.ui-button-ghost):hover:not(:disabled){background:var(--ui-button-ghost-hover-background, var(--b1, #e7ecff))}:host(.ui-button-sm){height:var(--ui-button-height-sm, 32px);padding:var(--ui-button-padding-sm, 0 12px);font-size:var(--ui-button-font-size-sm, 13px)}:host(.ui-button-lg){height:var(--ui-button-height-lg, 48px);padding:var(--ui-button-padding-lg, 0 28px);font-size:var(--ui-button-font-size-lg, 16px)}:host(:focus-visible){outline:2px solid var(--ui-button-focus-color, var(--b10, #1769aa));outline-offset:2px}:host(:disabled),:host([aria-disabled=true]){cursor:not-allowed;opacity:var(--ui-button-disabled-opacity, .55)}:host([aria-disabled=true]){pointer-events:none}@media(prefers-reduced-motion:reduce){:host{transition:none}}\n"],
+		styles: [":host{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:var(--ui-button-height, 40px);padding:var(--ui-button-padding, 0 20px);border:var(--ui-button-border-width, 1px) solid transparent;border-radius:var(--ui-button-border-radius, 10px);font-family:var(--ui-button-font-family, inherit);font-size:var(--ui-button-font-size, 14px);font-weight:var(--ui-button-font-weight, 600);line-height:1;text-decoration:none;cursor:pointer;transition:background-color .12s ease,border-color .12s ease,color .12s ease}:host(.ui-button-primary){background:var(--ui-button-primary-background, var(--b8, #335cd6));color:var(--ui-button-primary-color, #fff)}:host(.ui-button-primary):hover:not(:disabled){background:var(--ui-button-primary-hover-background, var(--b11, #213b89))}:host(.ui-button-secondary){border-color:var(--ui-button-secondary-border-color, var(--b4, #b5c6f9));background:var(--ui-button-secondary-background, var(--b-white, #fff));color:var(--ui-button-secondary-color, var(--b10, #335cd6))}:host(.ui-button-secondary):hover:not(:disabled){background:var(--ui-button-secondary-hover-background, var(--b1, #e7ecff))}:host(.ui-button-ghost){background:transparent;color:var(--ui-button-ghost-color, var(--b10, #335cd6))}:host(.ui-button-ghost):hover:not(:disabled){background:var(--ui-button-ghost-hover-background, var(--b1, #e7ecff))}:host(.ui-button-expand){background:var(--b4, #b5c6f9);border:1px solid var(--b0, #e7ecff);border-radius:100%;padding:var(--ui-button-pd, 5px);width:30px;height:30px}:host(.ui-button-sm){height:var(--ui-button-height-sm, 32px);padding:var(--ui-button-padding-sm, 0 12px);font-size:var(--ui-button-font-size-sm, 13px)}:host(.ui-button-lg){height:var(--ui-button-height-lg, 48px);padding:var(--ui-button-padding-lg, 0 28px);font-size:var(--ui-button-font-size-lg, 16px)}:host(:focus-visible){outline:2px solid var(--ui-button-focus-color, var(--b10, #1769aa));outline-offset:2px}:host(:disabled),:host([aria-disabled=true]){cursor:not-allowed;opacity:var(--ui-button-disabled-opacity, .55)}:host([aria-disabled=true]){pointer-events:none}@media(prefers-reduced-motion:reduce){:host{transition:none}}\n"],
 		changeDetection: i0.ChangeDetectionStrategy.OnPush
 	});
 };
@@ -4378,11 +4379,12 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.ui-button-primary]": "variant() === 'primary'",
 				"[class.ui-button-secondary]": "variant() === 'secondary'",
 				"[class.ui-button-ghost]": "variant() === 'ghost'",
+				"[class.ui-button-expand]": "variant() === 'expand'",
 				"[class.ui-button-sm]": "size() === 'sm'",
 				"[class.ui-button-lg]": "size() === 'lg'"
 			},
 			template: "<ng-content />\r\n",
-			styles: [":host{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:var(--ui-button-height, 40px);padding:var(--ui-button-padding, 0 20px);border:var(--ui-button-border-width, 1px) solid transparent;border-radius:var(--ui-button-border-radius, 10px);font-family:var(--ui-button-font-family, inherit);font-size:var(--ui-button-font-size, 14px);font-weight:var(--ui-button-font-weight, 600);line-height:1;text-decoration:none;cursor:pointer;transition:background-color .12s ease,border-color .12s ease,color .12s ease}:host(.ui-button-primary){background:var(--ui-button-primary-background, var(--b8, #335cd6));color:var(--ui-button-primary-color, #fff)}:host(.ui-button-primary):hover:not(:disabled){background:var(--ui-button-primary-hover-background, var(--b11, #213b89))}:host(.ui-button-secondary){border-color:var(--ui-button-secondary-border-color, var(--b4, #b5c6f9));background:var(--ui-button-secondary-background, var(--b-white, #fff));color:var(--ui-button-secondary-color, var(--b10, #335cd6))}:host(.ui-button-secondary):hover:not(:disabled){background:var(--ui-button-secondary-hover-background, var(--b1, #e7ecff))}:host(.ui-button-ghost){background:transparent;color:var(--ui-button-ghost-color, var(--b10, #335cd6))}:host(.ui-button-ghost):hover:not(:disabled){background:var(--ui-button-ghost-hover-background, var(--b1, #e7ecff))}:host(.ui-button-sm){height:var(--ui-button-height-sm, 32px);padding:var(--ui-button-padding-sm, 0 12px);font-size:var(--ui-button-font-size-sm, 13px)}:host(.ui-button-lg){height:var(--ui-button-height-lg, 48px);padding:var(--ui-button-padding-lg, 0 28px);font-size:var(--ui-button-font-size-lg, 16px)}:host(:focus-visible){outline:2px solid var(--ui-button-focus-color, var(--b10, #1769aa));outline-offset:2px}:host(:disabled),:host([aria-disabled=true]){cursor:not-allowed;opacity:var(--ui-button-disabled-opacity, .55)}:host([aria-disabled=true]){pointer-events:none}@media(prefers-reduced-motion:reduce){:host{transition:none}}\n"]
+			styles: [":host{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:var(--ui-button-height, 40px);padding:var(--ui-button-padding, 0 20px);border:var(--ui-button-border-width, 1px) solid transparent;border-radius:var(--ui-button-border-radius, 10px);font-family:var(--ui-button-font-family, inherit);font-size:var(--ui-button-font-size, 14px);font-weight:var(--ui-button-font-weight, 600);line-height:1;text-decoration:none;cursor:pointer;transition:background-color .12s ease,border-color .12s ease,color .12s ease}:host(.ui-button-primary){background:var(--ui-button-primary-background, var(--b8, #335cd6));color:var(--ui-button-primary-color, #fff)}:host(.ui-button-primary):hover:not(:disabled){background:var(--ui-button-primary-hover-background, var(--b11, #213b89))}:host(.ui-button-secondary){border-color:var(--ui-button-secondary-border-color, var(--b4, #b5c6f9));background:var(--ui-button-secondary-background, var(--b-white, #fff));color:var(--ui-button-secondary-color, var(--b10, #335cd6))}:host(.ui-button-secondary):hover:not(:disabled){background:var(--ui-button-secondary-hover-background, var(--b1, #e7ecff))}:host(.ui-button-ghost){background:transparent;color:var(--ui-button-ghost-color, var(--b10, #335cd6))}:host(.ui-button-ghost):hover:not(:disabled){background:var(--ui-button-ghost-hover-background, var(--b1, #e7ecff))}:host(.ui-button-expand){background:var(--b4, #b5c6f9);border:1px solid var(--b0, #e7ecff);border-radius:100%;padding:var(--ui-button-pd, 5px);width:30px;height:30px}:host(.ui-button-sm){height:var(--ui-button-height-sm, 32px);padding:var(--ui-button-padding-sm, 0 12px);font-size:var(--ui-button-font-size-sm, 13px)}:host(.ui-button-lg){height:var(--ui-button-height-lg, 48px);padding:var(--ui-button-padding-lg, 0 28px);font-size:var(--ui-button-font-size-lg, 16px)}:host(:focus-visible){outline:2px solid var(--ui-button-focus-color, var(--b10, #1769aa));outline-offset:2px}:host(:disabled),:host([aria-disabled=true]){cursor:not-allowed;opacity:var(--ui-button-disabled-opacity, .55)}:host([aria-disabled=true]){pointer-events:none}@media(prefers-reduced-motion:reduce){:host{transition:none}}\n"]
 		}]
 	}],
 	propDecorators: {
@@ -6620,6 +6622,167 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
+var Card = class Card {
+	informative = input.required(...ngDevMode ? [{ debugName: "informative" }] : /* istanbul ignore next */ []);
+	imgExpandBtn = input.required(...ngDevMode ? [{ debugName: "imgExpandBtn" }] : /* istanbul ignore next */ []);
+	status = input(...ngDevMode ? [void 0, { debugName: "status" }] : /* istanbul ignore next */ []);
+	actions = input.required(...ngDevMode ? [{ debugName: "actions" }] : /* istanbul ignore next */ []);
+	selectedActionId = input(null, ...ngDevMode ? [{ debugName: "selectedActionId" }] : /* istanbul ignore next */ []);
+	actionSelected = output();
+	open = signal(false, ...ngDevMode ? [{ debugName: "open" }] : /* istanbul ignore next */ []);
+	visibleActions = computed(() => this.actions().filter((action) => action.visible), ...ngDevMode ? [{ debugName: "visibleActions" }] : /* istanbul ignore next */ []);
+	toggleOpen() {
+		this.open.update((isOpen) => !isOpen);
+	}
+	selectAction(action) {
+		action.run();
+		this.actionSelected.emit(action.id);
+	}
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.2.1",
+		ngImport: i0,
+		type: Card,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.0.0",
+		version: "22.2.1",
+		type: Card,
+		isStandalone: true,
+		selector: "ui-card",
+		inputs: {
+			informative: {
+				classPropertyName: "informative",
+				publicName: "informative",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			imgExpandBtn: {
+				classPropertyName: "imgExpandBtn",
+				publicName: "imgExpandBtn",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			status: {
+				classPropertyName: "status",
+				publicName: "status",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			actions: {
+				classPropertyName: "actions",
+				publicName: "actions",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			selectedActionId: {
+				classPropertyName: "selectedActionId",
+				publicName: "selectedActionId",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			}
+		},
+		outputs: { actionSelected: "actionSelected" },
+		ngImport: i0,
+		template: "<div class=\"card\">\r\n  <div class=\"first-block\">\r\n    <div class=\"informative\">\r\n      @for (item of informative(); track item.title) {\r\n        <span>\r\n          {{ item.title }}\r\n          <strong>{{ item.description }}</strong>\r\n        </span>\r\n      }\r\n    </div>\r\n    <div class=\"actions\">\r\n      @if (status()) {\r\n        <strong class=\"status\" [class]=\"status()?.style\">\r\n          {{ status()?.title }}\r\n        </strong>\r\n      }\r\n      <button\r\n        ui-button\r\n        type=\"button\"\r\n        variant=\"expand\"\r\n        [attr.aria-expanded]=\"open()\"\r\n        (click)=\"toggleOpen()\"\r\n      >\r\n        <img\r\n          [ngSrc]=\"open() ? imgExpandBtn().open : imgExpandBtn().closed\"\r\n          alt=\"image btn expand\"\r\n          width=\"14\"\r\n          height=\"14\"\r\n        />\r\n      </button>\r\n    </div>\r\n  </div>\r\n  @if (open()) {\r\n    <section class=\"section\">\r\n      <div class=\"btn-actions\">\r\n        @for (action of visibleActions(); track action.id) {\r\n          <button\r\n            ui-button\r\n            size=\"sm\"\r\n            [variant]=\"selectedActionId() === action.id ? 'primary' : 'secondary'\"\r\n            (click)=\"selectAction(action)\"\r\n          >\r\n            {{ action.label }}\r\n          </button>\r\n        }\r\n      </div>\r\n      <ng-content />\r\n    </section>\r\n  }\r\n</div>\r\n",
+		styles: [".card{background-color:var(--b-white);border:1px solid var(--b0);padding:30px;border-radius:25px;margin-bottom:20px}.first-block{display:flex;justify-content:space-between;align-items:center}.first-block>.informative>span{display:flex;color:var(--c8);font-size:14px;font-weight:500}.first-block>.informative>span>strong{color:var(--c7);font-size:14px;font-weight:400;margin-left:4px;word-break:break-word;white-space:normal;max-width:700px}.first-block>.informative>span+span{margin-top:14px}.first-block>.actions{display:flex;width:100%;max-width:380px;justify-content:flex-end}.first-block>.actions>button{margin-left:4px}.section{background-color:var(--white);border:1px solid var(--b0);border-radius:12px;display:grid;gap:24px;margin-top:28px;padding:12px 20px 20px}.section>.btn-actions{display:flex}.section>.btn-actions>button+button{margin-left:10px}\n"],
+		dependencies: [{
+			kind: "component",
+			type: UiButton,
+			selector: "button[ui-button], a[ui-button]",
+			inputs: ["variant", "size"]
+		}, {
+			kind: "directive",
+			type: NgOptimizedImage,
+			selector: "img[ngSrc]",
+			inputs: [
+				"ngSrc",
+				"ngSrcset",
+				"sizes",
+				"width",
+				"height",
+				"decoding",
+				"loading",
+				"priority",
+				"loaderParams",
+				"disableOptimizedSrcset",
+				"fill",
+				"placeholder",
+				"placeholderConfig",
+				"src",
+				"srcset"
+			]
+		}]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.1",
+	ngImport: i0,
+	type: Card,
+	decorators: [{
+		type: Component,
+		args: [{
+			imports: [UiButton, NgOptimizedImage],
+			selector: "ui-card",
+			template: "<div class=\"card\">\r\n  <div class=\"first-block\">\r\n    <div class=\"informative\">\r\n      @for (item of informative(); track item.title) {\r\n        <span>\r\n          {{ item.title }}\r\n          <strong>{{ item.description }}</strong>\r\n        </span>\r\n      }\r\n    </div>\r\n    <div class=\"actions\">\r\n      @if (status()) {\r\n        <strong class=\"status\" [class]=\"status()?.style\">\r\n          {{ status()?.title }}\r\n        </strong>\r\n      }\r\n      <button\r\n        ui-button\r\n        type=\"button\"\r\n        variant=\"expand\"\r\n        [attr.aria-expanded]=\"open()\"\r\n        (click)=\"toggleOpen()\"\r\n      >\r\n        <img\r\n          [ngSrc]=\"open() ? imgExpandBtn().open : imgExpandBtn().closed\"\r\n          alt=\"image btn expand\"\r\n          width=\"14\"\r\n          height=\"14\"\r\n        />\r\n      </button>\r\n    </div>\r\n  </div>\r\n  @if (open()) {\r\n    <section class=\"section\">\r\n      <div class=\"btn-actions\">\r\n        @for (action of visibleActions(); track action.id) {\r\n          <button\r\n            ui-button\r\n            size=\"sm\"\r\n            [variant]=\"selectedActionId() === action.id ? 'primary' : 'secondary'\"\r\n            (click)=\"selectAction(action)\"\r\n          >\r\n            {{ action.label }}\r\n          </button>\r\n        }\r\n      </div>\r\n      <ng-content />\r\n    </section>\r\n  }\r\n</div>\r\n",
+			styles: [".card{background-color:var(--b-white);border:1px solid var(--b0);padding:30px;border-radius:25px;margin-bottom:20px}.first-block{display:flex;justify-content:space-between;align-items:center}.first-block>.informative>span{display:flex;color:var(--c8);font-size:14px;font-weight:500}.first-block>.informative>span>strong{color:var(--c7);font-size:14px;font-weight:400;margin-left:4px;word-break:break-word;white-space:normal;max-width:700px}.first-block>.informative>span+span{margin-top:14px}.first-block>.actions{display:flex;width:100%;max-width:380px;justify-content:flex-end}.first-block>.actions>button{margin-left:4px}.section{background-color:var(--white);border:1px solid var(--b0);border-radius:12px;display:grid;gap:24px;margin-top:28px;padding:12px 20px 20px}.section>.btn-actions{display:flex}.section>.btn-actions>button+button{margin-left:10px}\n"]
+		}]
+	}],
+	propDecorators: {
+		informative: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "informative",
+				required: true
+			}]
+		}],
+		imgExpandBtn: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "imgExpandBtn",
+				required: true
+			}]
+		}],
+		status: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "status",
+				required: false
+			}]
+		}],
+		actions: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "actions",
+				required: true
+			}]
+		}],
+		selectedActionId: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "selectedActionId",
+				required: false
+			}]
+		}],
+		actionSelected: [{
+			type: i0.Output,
+			args: ["actionSelected"]
+		}]
+	}
+});
 var UiAuthLayout = class UiAuthLayout {
 	panel = input.required(...ngDevMode ? [{ debugName: "panel" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
@@ -7067,6 +7230,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-export { UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, formatBytes, isFileEntry };
+export { Card, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, formatBytes, isFileEntry };
 
 //# sourceMappingURL=reusable-union-kit.mjs.map
