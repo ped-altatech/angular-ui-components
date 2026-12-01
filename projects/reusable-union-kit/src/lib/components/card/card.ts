@@ -1,5 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { UiButton } from 'reusable-union-kit';
+import { UiButton } from '../button/button';
 import { NgOptimizedImage } from '@angular/common';
 
 interface CardAction {
