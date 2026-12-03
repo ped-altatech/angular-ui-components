@@ -3,10 +3,9 @@ import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { UiButton } from '../button/button';
 
-interface UiAplicationAccessCardProps {
+export interface UiAplicationAccessCardProps {
   img: {
     src: string;
-    system: string;
     width: string;
     height: string;
   };
