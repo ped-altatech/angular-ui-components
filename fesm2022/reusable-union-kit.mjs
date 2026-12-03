@@ -7230,6 +7230,130 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-export { Card, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, formatBytes, isFileEntry };
+var AplicationAccessCard = class AplicationAccessCard {
+	img = input.required(...ngDevMode ? [{ debugName: "img" }] : /* istanbul ignore next */ []);
+	project = input.required(...ngDevMode ? [{ debugName: "project" }] : /* istanbul ignore next */ []);
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.2.1",
+		ngImport: i0,
+		type: AplicationAccessCard,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.1.0",
+		version: "22.2.1",
+		type: AplicationAccessCard,
+		isStandalone: true,
+		selector: "ui-aplication-access-card",
+		inputs: {
+			img: {
+				classPropertyName: "img",
+				publicName: "img",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			project: {
+				classPropertyName: "project",
+				publicName: "project",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			}
+		},
+		ngImport: i0,
+		template: "<div class=\"project\">\r\n  <div>\r\n    <img\r\n      [ngSrc]=\"img().src\"\r\n      [width]=\"img().width\"\r\n      [height]=\"img().height\"\r\n      [alt]=\"'Imagem do ' + img().system\"\r\n    />\r\n  </div>\r\n  <div>\r\n    <div>\r\n      <h3>Serviço</h3>\r\n      <div>\r\n        <strong>{{ project().system }}</strong>\r\n      </div>\r\n    </div>\r\n    <div>\r\n      <h3>Descrição</h3>\r\n      <div>\r\n        <strong>{{ project().description }}</strong>\r\n      </div>\r\n    </div>\r\n    <button name=\"button-acess-project\" type=\"button\" ui-button size=\"sm\" variant=\"primary\">\r\n      <a ui-button size=\"md\" variant=\"primary\" class=\"project-link\" [routerLink]=\"project().link\">\r\n        Acessar\r\n      </a>\r\n    </button>\r\n  </div>\r\n</div>\r\n",
+		styles: [".project{display:grid;grid-template-columns:.4fr 1fr;background-color:var(--b-white);border:1px solid var(--b0);border-radius:20px;padding:20px;width:100%;gap:20px;max-width:608px;margin-right:20px}@media(max-width:1200px){.project{grid-template-columns:1fr 1fr}}@media(max-width:800px){.project{grid-template-columns:.4fr 1fr}}@media(max-width:680px){.project{grid-template-columns:1fr 1fr}}.project>div:nth-child(1){display:grid;justify-content:center;align-items:center;border-radius:15px;width:100%;max-width:208px;background-color:var(--white);min-height:154px}.project>div:nth-child(2){display:grid;gap:10px}.project>div:nth-child(2)>div:nth-child(1)>h3,.project>div:nth-child(2) div:nth-child(2)>h3{font-size:10px;color:var(--c9);font-weight:500;margin-bottom:4px}.project>div:nth-child(2)>div:nth-child(1)>div:nth-child(2),.project>div:nth-child(2) div:nth-child(2)>div:nth-child(2){width:100%;background-color:var(--white);border-radius:10px;padding:10px}.project>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>strong,.project>div:nth-child(2) div:nth-child(2)>div:nth-child(2)>strong{color:var(--c8);font-size:10px;font-weight:500}\n"],
+		dependencies: [
+			{
+				kind: "directive",
+				type: NgOptimizedImage,
+				selector: "img[ngSrc]",
+				inputs: [
+					"ngSrc",
+					"ngSrcset",
+					"sizes",
+					"width",
+					"height",
+					"decoding",
+					"loading",
+					"priority",
+					"loaderParams",
+					"disableOptimizedSrcset",
+					"fill",
+					"placeholder",
+					"placeholderConfig",
+					"src",
+					"srcset"
+				]
+			},
+			{
+				kind: "directive",
+				type: RouterLink,
+				selector: "[routerLink]",
+				inputs: [
+					"target",
+					"queryParams",
+					"fragment",
+					"queryParamsHandling",
+					"state",
+					"info",
+					"relativeTo",
+					"preserveFragment",
+					"skipLocationChange",
+					"replaceUrl",
+					"browserUrl",
+					"routerLink"
+				]
+			},
+			{
+				kind: "component",
+				type: UiButton,
+				selector: "button[ui-button], a[ui-button]",
+				inputs: ["variant", "size"]
+			}
+		]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.1",
+	ngImport: i0,
+	type: AplicationAccessCard,
+	decorators: [{
+		type: Component,
+		args: [{
+			imports: [
+				NgOptimizedImage,
+				RouterLink,
+				UiButton
+			],
+			selector: "ui-aplication-access-card",
+			template: "<div class=\"project\">\r\n  <div>\r\n    <img\r\n      [ngSrc]=\"img().src\"\r\n      [width]=\"img().width\"\r\n      [height]=\"img().height\"\r\n      [alt]=\"'Imagem do ' + img().system\"\r\n    />\r\n  </div>\r\n  <div>\r\n    <div>\r\n      <h3>Serviço</h3>\r\n      <div>\r\n        <strong>{{ project().system }}</strong>\r\n      </div>\r\n    </div>\r\n    <div>\r\n      <h3>Descrição</h3>\r\n      <div>\r\n        <strong>{{ project().description }}</strong>\r\n      </div>\r\n    </div>\r\n    <button name=\"button-acess-project\" type=\"button\" ui-button size=\"sm\" variant=\"primary\">\r\n      <a ui-button size=\"md\" variant=\"primary\" class=\"project-link\" [routerLink]=\"project().link\">\r\n        Acessar\r\n      </a>\r\n    </button>\r\n  </div>\r\n</div>\r\n",
+			styles: [".project{display:grid;grid-template-columns:.4fr 1fr;background-color:var(--b-white);border:1px solid var(--b0);border-radius:20px;padding:20px;width:100%;gap:20px;max-width:608px;margin-right:20px}@media(max-width:1200px){.project{grid-template-columns:1fr 1fr}}@media(max-width:800px){.project{grid-template-columns:.4fr 1fr}}@media(max-width:680px){.project{grid-template-columns:1fr 1fr}}.project>div:nth-child(1){display:grid;justify-content:center;align-items:center;border-radius:15px;width:100%;max-width:208px;background-color:var(--white);min-height:154px}.project>div:nth-child(2){display:grid;gap:10px}.project>div:nth-child(2)>div:nth-child(1)>h3,.project>div:nth-child(2) div:nth-child(2)>h3{font-size:10px;color:var(--c9);font-weight:500;margin-bottom:4px}.project>div:nth-child(2)>div:nth-child(1)>div:nth-child(2),.project>div:nth-child(2) div:nth-child(2)>div:nth-child(2){width:100%;background-color:var(--white);border-radius:10px;padding:10px}.project>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>strong,.project>div:nth-child(2) div:nth-child(2)>div:nth-child(2)>strong{color:var(--c8);font-size:10px;font-weight:500}\n"]
+		}]
+	}],
+	propDecorators: {
+		img: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "img",
+				required: true
+			}]
+		}],
+		project: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "project",
+				required: true
+			}]
+		}]
+	}
+});
+export { AplicationAccessCard, Card, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, formatBytes, isFileEntry };
 
 //# sourceMappingURL=reusable-union-kit.mjs.map

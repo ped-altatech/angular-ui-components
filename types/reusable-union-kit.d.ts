@@ -2245,3 +2245,29 @@ export declare class UiDashboardLayout {
     "logout": "logout";
   }, never, ["[uiDashboardHeader]", "*"], true, never>;
 }
+export declare class AplicationAccessCard {
+  readonly img: import("@angular/core").InputSignal<{
+    src: string;
+    system: string;
+    width: string;
+    height: string;
+  }>;
+  readonly project: import("@angular/core").InputSignal<{
+    system: string;
+    description: string;
+    link: string;
+  }>;
+  static ɵfac: i0.ɵɵFactoryDeclaration<AplicationAccessCard, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<AplicationAccessCard, "ui-aplication-access-card", never, {
+    "img": {
+      "alias": "img";
+      "required": true;
+      "isSignal": true;
+    };
+    "project": {
+      "alias": "project";
+      "required": true;
+      "isSignal": true;
+    };
+  }, {}, never, never, true, never>;
+}
