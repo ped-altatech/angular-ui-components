@@ -20,10 +20,6 @@
         <strong>{{ project().description }}</strong>
       </div>
     </div>
-    <button name="button-acess-project" type="button" ui-button size="sm" variant="primary">
-      <a ui-button size="md" variant="primary" class="project-link" [routerLink]="project().link">
-        Acessar
-      </a>
-    </button>
+    <a ui-button size="md" variant="primary" [routerLink]="project().link"> Acessar </a>
   </div>
 </div>
