@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { UiButton } from 'reusable-union-kit';
+import { UiButton } from '../button/button';
 
 @Component({
   imports: [NgOptimizedImage, RouterLink, UiButton],
