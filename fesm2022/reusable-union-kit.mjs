@@ -7230,21 +7230,21 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-var AplicationAccessCard = class AplicationAccessCard {
+var UiAplicationAccessCard = class UiAplicationAccessCard {
 	img = input.required(...ngDevMode ? [{ debugName: "img" }] : /* istanbul ignore next */ []);
 	project = input.required(...ngDevMode ? [{ debugName: "project" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
 		version: "22.2.1",
 		ngImport: i0,
-		type: AplicationAccessCard,
+		type: UiAplicationAccessCard,
 		deps: [],
 		target: i0.ɵɵFactoryTarget.Component
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
 		version: "22.2.1",
-		type: AplicationAccessCard,
+		type: UiAplicationAccessCard,
 		isStandalone: true,
 		selector: "ui-aplication-access-card",
 		inputs: {
@@ -7321,7 +7321,7 @@ i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
 	version: "22.2.1",
 	ngImport: i0,
-	type: AplicationAccessCard,
+	type: UiAplicationAccessCard,
 	decorators: [{
 		type: Component,
 		args: [{
@@ -7354,6 +7354,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-export { AplicationAccessCard, Card, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, formatBytes, isFileEntry };
+export { Card, UiAplicationAccessCard, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, formatBytes, isFileEntry };
 
 //# sourceMappingURL=reusable-union-kit.mjs.map

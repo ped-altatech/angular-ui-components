@@ -2245,7 +2245,7 @@ export declare class UiDashboardLayout {
     "logout": "logout";
   }, never, ["[uiDashboardHeader]", "*"], true, never>;
 }
-export declare class AplicationAccessCard {
+export declare class UiAplicationAccessCard {
   readonly img: import("@angular/core").InputSignal<{
     src: string;
     system: string;
@@ -2257,8 +2257,8 @@ export declare class AplicationAccessCard {
     description: string;
     link: string;
   }>;
-  static ɵfac: i0.ɵɵFactoryDeclaration<AplicationAccessCard, never>;
-  static ɵcmp: i0.ɵɵComponentDeclaration<AplicationAccessCard, "ui-aplication-access-card", never, {
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiAplicationAccessCard, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiAplicationAccessCard, "ui-aplication-access-card", never, {
     "img": {
       "alias": "img";
       "required": true;
