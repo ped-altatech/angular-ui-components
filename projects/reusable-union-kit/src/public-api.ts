@@ -47,3 +47,6 @@ export * from './lib/layout/dashboard/dashboard';
 
 // Utilitários
 export * from './lib/utils/conversion';
+
+// Dashboard
+export * from './lib/components/aplication-access-card/aplication-access-card';

@@ -1,0 +1,29 @@
+<div class="project">
+  <div>
+    <img
+      [ngSrc]="img().src"
+      [width]="img().width"
+      [height]="img().height"
+      [alt]="'Imagem do ' + img().system"
+    />
+  </div>
+  <div>
+    <div>
+      <h3>Serviço</h3>
+      <div>
+        <strong>{{ project().system }}</strong>
+      </div>
+    </div>
+    <div>
+      <h3>Descrição</h3>
+      <div>
+        <strong>{{ project().description }}</strong>
+      </div>
+    </div>
+    <button name="button-acess-project" type="button" ui-button size="sm" variant="primary">
+      <a ui-button size="md" variant="primary" class="project-link" [routerLink]="project().link">
+        Acessar
+      </a>
+    </button>
+  </div>
+</div>
