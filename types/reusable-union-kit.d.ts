@@ -2245,10 +2245,22 @@ export declare class UiDashboardLayout {
     "logout": "logout";
   }, never, ["[uiDashboardHeader]", "*"], true, never>;
 }
+export interface UiAplicationAccessCardProps {
+  img: {
+    src: string;
+    width: string;
+    height: string;
+  };
+  project: {
+    system: string;
+    description: string;
+    link: string;
+  };
+  permission: string | null;
+}
 export declare class UiAplicationAccessCard {
   readonly img: import("@angular/core").InputSignal<{
     src: string;
-    system: string;
     width: string;
     height: string;
   }>;
