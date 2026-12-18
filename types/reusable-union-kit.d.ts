@@ -173,6 +173,8 @@ export declare class UiCheckbox implements FormCheckboxControl {
   readonly hint: import("@angular/core").InputSignal<string>;
   /** Estado "parcial" (traço), ex.: "selecionar todos" com só parte dos itens marcados. */
   readonly indeterminate: import("@angular/core").InputSignal<boolean>;
+  /** Esconde o texto na tela; ele continua como `aria-label` (ex.: checkbox dentro de tabela). */
+  readonly hideLabel: import("@angular/core").InputSignal<boolean>;
   protected readonly showErrors: import("@angular/core").Signal<boolean>;
   protected readonly describedBy: import("@angular/core").Signal<string | null>;
   handleChange(event: Event): void;
@@ -237,6 +239,11 @@ export declare class UiCheckbox implements FormCheckboxControl {
     };
     "indeterminate": {
       "alias": "indeterminate";
+      "required": false;
+      "isSignal": true;
+    };
+    "hideLabel": {
+      "alias": "hideLabel";
       "required": false;
       "isSignal": true;
     };
@@ -1705,8 +1712,14 @@ export interface FileTableActionEvent {
 }
 export declare const isFileEntry: (entry: FileTableEntry) => entry is ObjectEntry;
 /**
+ * Identidade de uma linha: `key` para arquivos e `prefix` para pastas (sem `prefix`, usa `name`).
+ * É a chave usada em `selectedKeys`.
+ */
+export declare const fileTableEntryKey: (entry: FileTableEntry) => string;
+/**
  * Lista de pastas e arquivos (ex.: um bucket de storage).
  * Pastas aparecem primeiro; cada linha é clicável e tem um menu de ações.
+ * Com `selectable`, ganha uma coluna de checkboxes ligada a `[(selectedKeys)]`.
  */
 export declare class UiFileTable {
   readonly content: import("@angular/core").InputSignal<FileTableContent | null>;
@@ -1724,11 +1737,33 @@ export declare class UiFileTable {
   /** Fuso usado na data (ex.: '-0300'). Sem ele, usa o fuso do navegador. */
   readonly timezone: import("@angular/core").InputSignal<string | undefined>;
   readonly actionsLabel: import("@angular/core").InputSignal<string>;
+  /** Mostra a coluna de checkboxes para seleção múltipla. */
+  readonly selectable: import("@angular/core").InputSignal<boolean>;
+  /**
+   * Chaves selecionadas (veja `fileTableEntryKey`). A tabela não remove chaves que saíram de
+   * `content`: quem limpa é o pai.
+   */
+  readonly selectedKeys: import("@angular/core").ModelSignal<readonly string[]>;
+  readonly selectAllLabel: import("@angular/core").InputSignal<string>;
+  readonly selectRowLabel: import("@angular/core").InputSignal<(name: string) => string>;
   readonly rowClick: import("@angular/core").OutputEmitterRef<FileTableEntry>;
   readonly menuAction: import("@angular/core").OutputEmitterRef<FileTableActionEvent>;
   protected readonly formatSize: typeof formatBytes;
+  protected readonly entryKey: (entry: FileTableEntry) => string;
+  protected readonly tableId: string;
+  private readonly selectedSet;
+  /** Chaves das linhas exibidas agora (pastas + arquivos). */
+  private readonly visibleKeys;
+  private readonly visibleSelectedCount;
+  protected readonly allSelected: import("@angular/core").Signal<boolean>;
+  protected readonly someSelected: import("@angular/core").Signal<boolean>;
   protected readonly tableState: import("@angular/core").Signal<"loading" | "error" | "empty" | "invalid" | "content">;
-  protected folderKey(folder: FolderEntry): string;
+  /** Quantidade de colunas, para o `colspan` das linhas de estado. */
+  protected readonly columnCount: import("@angular/core").Signal<4 | 5>;
+  protected isSelected(entry: FileTableEntry): boolean;
+  toggleEntry(entry: FileTableEntry, checked: boolean): void;
+  /** Marca ou desmarca só as linhas visíveis; chaves de fora (outras pastas) são mantidas. */
+  toggleAll(checked: boolean): void;
   onRowClick(entry: FileTableEntry): void;
   onMenuAction(item: UiMenuItem, entry: FileTableEntry): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<UiFileTable, never>;
@@ -1798,7 +1833,28 @@ export declare class UiFileTable {
       "required": false;
       "isSignal": true;
     };
+    "selectable": {
+      "alias": "selectable";
+      "required": false;
+      "isSignal": true;
+    };
+    "selectedKeys": {
+      "alias": "selectedKeys";
+      "required": false;
+      "isSignal": true;
+    };
+    "selectAllLabel": {
+      "alias": "selectAllLabel";
+      "required": false;
+      "isSignal": true;
+    };
+    "selectRowLabel": {
+      "alias": "selectRowLabel";
+      "required": false;
+      "isSignal": true;
+    };
   }, {
+    "selectedKeys": "selectedKeysChange";
     "rowClick": "rowClick";
     "menuAction": "menuAction";
   }, never, never, true, never>;
