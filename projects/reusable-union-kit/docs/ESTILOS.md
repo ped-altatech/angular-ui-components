@@ -310,7 +310,8 @@ cadastro = form(this.model, (p) => {
 <ui-checkbox id="todos" label="Selecionar todos" [(checked)]="todos" [indeterminate]="algunsMarcados()" />
 ```
 
-Clicar no texto também marca. Dica e erro usam as variáveis `--ui-field-*`; a caixa com erro usa
+Clicar no texto também marca. Com `[hideLabel]="true"`, o texto some da tela e vira o `aria-label`
+do checkbox (útil em tabelas, onde só a caixa aparece). Dica e erro usam as variáveis `--ui-field-*`; a caixa com erro usa
 `--ui-input-error-color` e `--ui-input-error-background`.
 
 | Variável                              | Padrão                    | Controla                          |
@@ -1170,6 +1171,38 @@ acoesArquivo: UiMenuItem[] = [
 - `columns` troca os 4 cabeçalhos; `atText` troca o "às" da data.
 - O componente ocupa a altura do contêiner e o cabeçalho fica fixo ao rolar: dê uma altura ao pai.
 
+#### Seleção múltipla
+
+Com `[selectable]="true"`, a tabela ganha uma coluna de checkboxes antes de "Nome" (`columns`
+continua com 4 itens) e um checkbox no cabeçalho para marcar ou desmarcar todos os itens visíveis,
+com estado parcial quando só alguns estão marcados. A seleção fica em `[(selectedKeys)]`, um
+`readonly string[]` de chaves; a ação em lote (ex.: excluir) é do app.
+
+```ts
+selecionadas = signal<readonly string[]>([]);
+
+excluirSelecionados() {
+  // Pastas: chave = prefix; arquivos: chave = key.
+  this.api.excluir(this.selecionadas());
+  this.selecionadas.set([]);
+}
+```
+
+```html
+<ui-file-table [content]="conteudo()" [selectable]="true" [(selectedKeys)]="selecionadas" />
+```
+
+- A chave de cada linha vem de `fileTableEntryKey(entry)`: `key` para arquivos e `prefix` para
+  pastas (sem `prefix`, `name`). Use a mesma função no app para comparar chaves.
+- Como a seleção é por chave, ela continua valendo quando `content` é recarregado com objetos novos.
+- A tabela não remove chaves sozinha: ao trocar de pasta, as chaves de fora continuam em
+  `selectedKeys` (o "selecionar todos" só mexe nas visíveis). Limpe no pai quando fizer sentido.
+- Clicar no checkbox (ou na célula dele) não emite `(rowClick)`. Com teclado: Tab até o checkbox e
+  Espaço para marcar.
+- Os checkboxes só aparecem com dados; nos estados de carregando, erro, vazio e inválido, não.
+- `selectAllLabel` (padrão `'Selecionar todos'`) e `selectRowLabel` (padrão
+  `` (name) => `Selecionar ${name}` ``) definem o `aria-label` dos checkboxes.
+
 | Variável                                 | Padrão                | Controla                        |
 | ---------------------------------------- | --------------------- | ------------------------------- |
 | `--ui-file-table-border`                 | `1px solid var(--b2)` | Borda em volta                  |
@@ -1181,18 +1214,21 @@ acoesArquivo: UiMenuItem[] = [
 | `--ui-file-table-header-color`           | `var(--c8)`           | Texto do cabeçalho              |
 | `--ui-file-table-row-border-color`       | `var(--b2)`           | Linha entre registros           |
 | `--ui-file-table-row-hover-background`   | `var(--b0)`           | Fundo da linha no hover         |
+| `--ui-file-table-row-selected-background`| `var(--b1)`           | Fundo da linha selecionada      |
 | `--ui-file-table-cell-padding`           | `0.65rem 1rem`        | Espaçamento das células         |
 | `--ui-file-table-name-color`             | `var(--c9)`           | Cor do nome                     |
 | `--ui-file-table-focus-color`            | `var(--b10)`          | Contorno de foco do nome        |
 | `--ui-file-table-state-color`            | `var(--c8)`           | Texto do estado vazio           |
 | `--ui-file-table-error-color`            | `var(--erro)`         | Texto dos estados de erro       |
 | `--ui-file-table-empty-min-height`       | `220px`               | Altura do estado vazio          |
+| `--ui-file-table-select-width`           | `52px`                | Largura da coluna de seleção    |
 | `--ui-file-table-name-width`             | `45%`                 | Largura da coluna Nome          |
 | `--ui-file-table-size-width`             | `20%`                 | Largura da coluna Tamanho       |
 | `--ui-file-table-date-width`             | `28%`                 | Largura da coluna Data          |
 | `--ui-file-table-actions-width`          | `64px`                | Largura da coluna Ações         |
 
-O menu de cada linha usa `--ui-menu-*` e o carregamento usa `--ui-skeleton-*`.
+O menu de cada linha usa `--ui-menu-*`, o carregamento usa `--ui-skeleton-*` e os checkboxes de
+seleção usam `--ui-checkbox-*`.
 
 ---
 

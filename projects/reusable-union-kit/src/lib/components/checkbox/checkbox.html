@@ -9,6 +9,7 @@
       [indeterminate]="indeterminate()"
       [disabled]="disabled()"
       [required]="required()"
+      [attr.aria-label]="hideLabel() ? label() : null"
       [attr.aria-readonly]="readonly() || null"
       [attr.aria-invalid]="showErrors()"
       [attr.aria-describedby]="describedBy()"
@@ -24,7 +25,7 @@
         <path d="M3.5 8h9" />
       </svg>
     </span>
-    <span class="checkbox-text">
+    <span class="checkbox-text" [class.visually-hidden]="hideLabel()">
       {{ label() }}
       @if (required()) {
         <span class="checkbox-required" aria-hidden="true">*</span>

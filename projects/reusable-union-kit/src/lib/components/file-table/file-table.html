@@ -1,6 +1,9 @@
 <div class="table-wrapper">
   <table class="storage-table" [attr.aria-label]="label()" [attr.aria-busy]="isLoading()">
     <colgroup>
+      @if (selectable()) {
+        <col class="column-select" />
+      }
       <col class="column-name" />
       <col class="column-size" />
       <col class="column-date" />
@@ -9,6 +12,22 @@
 
     <thead>
       <tr>
+        @if (selectable()) {
+          <th scope="col" class="select-cell">
+            @if (tableState() === 'content') {
+              <ui-checkbox
+                [id]="tableId + '-all'"
+                [label]="selectAllLabel()"
+                [hideLabel]="true"
+                [checked]="allSelected()"
+                [indeterminate]="someSelected()"
+                (checkedChange)="toggleAll($event)"
+              />
+            } @else {
+              <span class="visually-hidden">{{ selectAllLabel() }}</span>
+            }
+          </th>
+        }
         @for (column of columns(); track $index; let last = $last) {
           <th scope="col">
             @if (last) {
@@ -25,7 +44,7 @@
       @switch (tableState()) {
         @case ('loading') {
           <tr class="state-row">
-            <td colspan="4" class="loading-cell">
+            <td [attr.colspan]="columnCount()" class="loading-cell">
               <ui-skeleton variant="table" [quantity]="loadingRows()" />
             </td>
           </tr>
@@ -33,7 +52,7 @@
 
         @case ('error') {
           <tr class="state-row">
-            <td colspan="4">
+            <td [attr.colspan]="columnCount()">
               <div class="state-container state-error" role="alert">
                 <span class="state-icon" aria-hidden="true">⚠</span>
                 <p class="state-title">{{ errorMessage() }}</p>
@@ -44,7 +63,7 @@
 
         @case ('invalid') {
           <tr class="state-row">
-            <td colspan="4">
+            <td [attr.colspan]="columnCount()">
               <div class="state-container state-error" role="alert">
                 <span class="state-icon" aria-hidden="true">⚠</span>
                 <p class="state-title">{{ invalidDataText() }}</p>
@@ -55,7 +74,7 @@
 
         @case ('empty') {
           <tr class="state-row">
-            <td colspan="4">
+            <td [attr.colspan]="columnCount()">
               <div class="state-container empty-state" role="status">
                 <span class="state-icon" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false">
@@ -69,8 +88,23 @@
         }
 
         @case ('content') {
-          @for (folder of content()!.folders; track folderKey(folder)) {
-            <tr class="storage-row" (click)="onRowClick(folder)">
+          @for (folder of content()!.folders; track entryKey(folder); let i = $index) {
+            <tr
+              class="storage-row"
+              [class.storage-row-selected]="selectable() && isSelected(folder)"
+              (click)="onRowClick(folder)"
+            >
+              @if (selectable()) {
+                <td class="select-cell" (click)="$event.stopPropagation()">
+                  <ui-checkbox
+                    [id]="tableId + '-folder-' + i"
+                    [label]="selectRowLabel()(folder.name)"
+                    [hideLabel]="true"
+                    [checked]="isSelected(folder)"
+                    (checkedChange)="toggleEntry(folder, $event)"
+                  />
+                </td>
+              }
               <td>
                 <button class="name-cell" type="button" (click)="$event.stopPropagation(); onRowClick(folder)">
                   <span class="icon" aria-hidden="true">📁</span>
@@ -91,8 +125,23 @@
             </tr>
           }
 
-          @for (file of content()!.objects; track file.key) {
-            <tr class="storage-row" (click)="onRowClick(file)">
+          @for (file of content()!.objects; track file.key; let i = $index) {
+            <tr
+              class="storage-row"
+              [class.storage-row-selected]="selectable() && isSelected(file)"
+              (click)="onRowClick(file)"
+            >
+              @if (selectable()) {
+                <td class="select-cell" (click)="$event.stopPropagation()">
+                  <ui-checkbox
+                    [id]="tableId + '-file-' + i"
+                    [label]="selectRowLabel()(file.name)"
+                    [hideLabel]="true"
+                    [checked]="isSelected(file)"
+                    (checkedChange)="toggleEntry(file, $event)"
+                  />
+                </td>
+              }
               <td>
                 <button class="name-cell" type="button" (click)="$event.stopPropagation(); onRowClick(file)">
                   <span class="icon" aria-hidden="true">📄</span>

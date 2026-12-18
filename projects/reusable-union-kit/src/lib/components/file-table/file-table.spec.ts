@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FileTableActionEvent, FileTableEntry, UiFileTable } from './file-table';
+import { FileTableActionEvent, FileTableEntry, fileTableEntryKey, UiFileTable } from './file-table';
 
 const CONTEUDO = {
   folders: [{ name: 'documentos', prefix: 'documentos/' }],
@@ -74,5 +74,129 @@ describe('UiFileTable', () => {
 
     await set('errorMessage', 'Sem permissão');
     expect(el.querySelector('[role="alert"]')!.textContent).toContain('Sem permissão');
+  });
+});
+
+describe('UiFileTable com seleção', () => {
+  let fixture: ComponentFixture<UiFileTable>;
+  let el: HTMLElement;
+
+  const set = async (name: string, value: unknown) => {
+    fixture.componentRef.setInput(name, value);
+    await fixture.whenStable();
+  };
+  const selecionadas = () => fixture.componentInstance.selectedKeys();
+  const checkboxLinha = (nome: string) =>
+    el.querySelector<HTMLInputElement>(`tbody input[aria-label="Selecionar ${nome}"]`)!;
+  const checkboxTodos = () => el.querySelector<HTMLInputElement>('thead input[type="checkbox"]')!;
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(UiFileTable);
+    fixture.componentRef.setInput('content', CONTEUDO);
+    fixture.componentRef.setInput('selectable', true);
+    await fixture.whenStable();
+    el = fixture.nativeElement;
+  });
+
+  it('sem selectable não renderiza checkboxes nem a coluna extra', async () => {
+    await set('selectable', false);
+    expect(el.querySelector('ui-checkbox')).toBeNull();
+    expect(el.querySelectorAll('col')).toHaveLength(4);
+    expect(el.querySelector('.storage-row-selected')).toBeNull();
+  });
+
+  it('adiciona a coluna de seleção sem mexer nos 4 cabeçalhos', () => {
+    const cabecalhos = Array.from(el.querySelectorAll('thead th'));
+    expect(cabecalhos).toHaveLength(5);
+    expect(cabecalhos[1].textContent!.trim()).toBe('Nome');
+    expect(checkboxTodos().getAttribute('aria-label')).toBe('Selecionar todos');
+    expect(checkboxLinha('documentos')).not.toBeNull();
+  });
+
+  it('marcar e desmarcar uma linha atualiza selectedKeys e o destaque', async () => {
+    checkboxLinha('relatorio.pdf').click();
+    await fixture.whenStable();
+    expect(selecionadas()).toEqual(['relatorio.pdf']);
+    expect(el.querySelectorAll('.storage-row')[1].classList).toContain('storage-row-selected');
+
+    checkboxLinha('documentos').click();
+    expect(selecionadas()).toEqual(['relatorio.pdf', 'documentos/']);
+
+    checkboxLinha('relatorio.pdf').click();
+    await fixture.whenStable();
+    expect(selecionadas()).toEqual(['documentos/']);
+    expect(el.querySelectorAll('.storage-row')[1].classList).not.toContain('storage-row-selected');
+  });
+
+  it('selecionar todos marca e desmarca só os itens visíveis', async () => {
+    await set('selectedKeys', ['outra-pasta/x.txt']);
+
+    checkboxTodos().click();
+    await fixture.whenStable();
+    expect(selecionadas()).toEqual(['outra-pasta/x.txt', 'documentos/', 'relatorio.pdf']);
+    expect(checkboxTodos().checked).toBe(true);
+
+    checkboxTodos().click();
+    await fixture.whenStable();
+    expect(selecionadas()).toEqual(['outra-pasta/x.txt']);
+    expect(checkboxTodos().checked).toBe(false);
+  });
+
+  it('fica indeterminado quando só parte está selecionada', async () => {
+    await set('selectedKeys', ['documentos/']);
+    expect(checkboxTodos().indeterminate).toBe(true);
+    expect(checkboxTodos().checked).toBe(false);
+
+    checkboxTodos().click();
+    await fixture.whenStable();
+    expect(selecionadas()).toEqual(['documentos/', 'relatorio.pdf']);
+    expect(checkboxTodos().indeterminate).toBe(false);
+  });
+
+  it('o clique no checkbox não emite rowClick', () => {
+    const linhas = vi.fn();
+    fixture.componentInstance.rowClick.subscribe(linhas);
+
+    checkboxLinha('documentos').click();
+    el.querySelector<HTMLElement>('tbody .select-cell')!.click();
+    checkboxTodos().click();
+
+    expect(linhas).not.toHaveBeenCalled();
+  });
+
+  it('mantém a seleção quando content é recarregado com as mesmas chaves', async () => {
+    checkboxLinha('relatorio.pdf').click();
+    await set('content', structuredClone(CONTEUDO));
+
+    expect(selecionadas()).toEqual(['relatorio.pdf']);
+    expect(checkboxLinha('relatorio.pdf').checked).toBe(true);
+    expect(checkboxLinha('documentos').checked).toBe(false);
+  });
+
+  it('não mostra checkboxes nos estados de carregando, erro, vazio e inválido', async () => {
+    await set('content', null);
+    await set('isLoading', true);
+    expect(el.querySelector('ui-checkbox')).toBeNull();
+
+    await set('isLoading', false);
+    expect(el.querySelector('ui-checkbox')).toBeNull();
+
+    await set('content', { folders: [], objects: [] });
+    expect(el.querySelector('ui-checkbox')).toBeNull();
+    expect(el.querySelector('.state-row td')!.getAttribute('colspan')).toBe('5');
+
+    await set('errorMessage', 'Sem permissão');
+    expect(el.querySelector('ui-checkbox')).toBeNull();
+  });
+
+  it('usa os textos configuráveis e fileTableEntryKey', async () => {
+    await set('selectAllLabel', 'Select all');
+    await set('selectRowLabel', (nome: string) => `Select ${nome}`);
+    expect(checkboxTodos().getAttribute('aria-label')).toBe('Select all');
+    expect(el.querySelector('tbody input[aria-label="Select documentos"]')).not.toBeNull();
+
+    expect(fileTableEntryKey(CONTEUDO.folders[0])).toBe('documentos/');
+    expect(fileTableEntryKey({ name: 'sem-prefixo' })).toBe('sem-prefixo');
+    expect(fileTableEntryKey(CONTEUDO.objects[0])).toBe('relatorio.pdf');
   });
 });

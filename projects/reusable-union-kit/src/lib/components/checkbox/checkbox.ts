@@ -29,6 +29,8 @@ export class UiCheckbox implements FormCheckboxControl {
   readonly hint = input<string>('');
   /** Estado "parcial" (traço), ex.: "selecionar todos" com só parte dos itens marcados. */
   readonly indeterminate = input<boolean>(false);
+  /** Esconde o texto na tela; ele continua como `aria-label` (ex.: checkbox dentro de tabela). */
+  readonly hideLabel = input<boolean>(false);
 
   protected readonly showErrors = computed(() => this.invalid() && this.touched());
 

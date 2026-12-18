@@ -50,7 +50,9 @@
       text-align: center;
       white-space: nowrap;
 
-      &:first-child {
+      // Coluna "Nome": a primeira, ou a seguinte à de seleção.
+      &:first-child,
+      &.select-cell + th {
         text-align: left;
       }
     }
@@ -68,6 +70,10 @@
 
   &:last-child {
     border-bottom: none;
+  }
+
+  &.storage-row-selected {
+    background-color: var(--ui-file-table-row-selected-background, var(--b1, #e7ecff));
   }
 
   td {
@@ -122,6 +128,17 @@
   cursor: default;
 }
 
+// `th` e `td` da coluna de seleção (o seletor fica mais específico que `.storage-row td`).
+.storage-table .select-cell {
+  padding-right: 0;
+  cursor: default;
+
+  ui-checkbox {
+    display: flex;
+    justify-content: center;
+  }
+}
+
 .state-row {
   cursor: default;
 
@@ -160,6 +177,10 @@
 .state-title {
   margin: 0;
   font-size: 1rem;
+}
+
+.column-select {
+  width: var(--ui-file-table-select-width, 52px);
 }
 
 .column-name {

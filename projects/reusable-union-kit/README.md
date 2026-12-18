@@ -112,3 +112,4 @@ Tudo é importado de `'reusable-union-kit'`. Estilos de cada um: [docs/ESTILOS.m
 | Layouts                | `UiAuthLayout`        | `<ui-layout-auth>`                     |
 |                        | `UiDashboardLayout`   | `<ui-layout-dashboard>`                |
 | Utilitários            | `formatBytes`         | função                                 |
+|                        | `fileTableEntryKey`   | função (chave de linha do `UiFileTable`) |

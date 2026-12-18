@@ -3,6 +3,7 @@ import {
   FileTableActionEvent,
   FileTableContent,
   FileTableEntry,
+  fileTableEntryKey,
   FolderEntry,
   isFileEntry,
   ObjectEntry,
@@ -34,7 +35,10 @@ const INICIAIS: Objeto[] = [
   { key: 'backup.zip', size: 254_803_968, last_modified: '2026-10-26T03:00:00Z' },
 ];
 
-type Dialogo = { tipo: 'enviar' } | { tipo: 'excluir'; entrada: FileTableEntry };
+type Dialogo =
+  | { tipo: 'enviar' }
+  | { tipo: 'excluir'; entrada: FileTableEntry }
+  | { tipo: 'excluir-selecionados' };
 
 @Component({
   selector: 'app-armazenamento',
@@ -45,6 +49,10 @@ type Dialogo = { tipo: 'enviar' } | { tipo: 'excluir'; entrada: FileTableEntry }
       <p>
         <code>ui-file-table</code> navegando por pastas, com carregamento, menu de ações por tipo
         de linha, envio com <code>ui-input-file</code> e estados de erro e vazio.
+      </p>
+      <p>
+        Com <code>selectable</code> e <code>[(selectedKeys)]</code>, dá para marcar várias pastas e
+        arquivos (a seleção vale entre pastas) e excluir tudo de uma vez.
       </p>
     </header>
 
@@ -60,6 +68,14 @@ type Dialogo = { tipo: 'enviar' } | { tipo: 'excluir'; entrada: FileTableEntry }
         />
 
         <div class="actions">
+          @if (selecionadas().length) {
+            <button ui-button variant="ghost" size="sm" type="button" (click)="selecionadas.set([])">
+              Limpar seleção
+            </button>
+            <button ui-button variant="secondary" size="sm" type="button" (click)="dialogo.set({ tipo: 'excluir-selecionados' })">
+              Excluir {{ selecionadas().length }} selecionado(s)
+            </button>
+          }
           <button ui-button variant="ghost" size="sm" type="button" (click)="simularErro()">Simular erro</button>
           <button ui-button size="sm" type="button" (click)="dialogo.set({ tipo: 'enviar' })">Enviar arquivos</button>
         </div>
@@ -74,6 +90,8 @@ type Dialogo = { tipo: 'enviar' } | { tipo: 'excluir'; entrada: FileTableEntry }
           [optionsMenu]="acoesArquivo"
           [optionsMenuFolder]="acoesPasta"
           [loadingRows]="6"
+          [selectable]="true"
+          [(selectedKeys)]="selecionadas"
           timezone="-0300"
           emptyText="Esta pasta está vazia. Envie um arquivo para começar."
           (rowClick)="abrir($event)"
@@ -103,6 +121,15 @@ type Dialogo = { tipo: 'enviar' } | { tipo: 'excluir'; entrada: FileTableEntry }
               <button ui-button type="button" [disabled]="quantidadeParaEnviar() === 0" (click)="enviar()">
                 Enviar {{ quantidadeParaEnviar() || '' }}
               </button>
+            </div>
+          </div>
+        } @else if (d.tipo === 'excluir-selecionados') {
+          <div class="stack">
+            <h2 id="titulo-dialogo">Excluir {{ selecionadas().length }} item(ns)?</h2>
+            <p>Os arquivos marcados e as pastas marcadas, com tudo dentro delas, serão removidos.</p>
+            <div class="actions">
+              <button ui-button variant="secondary" type="button" (click)="fecharDialogo()">Cancelar</button>
+              <button ui-button type="button" (click)="excluirSelecionados()">Excluir</button>
             </div>
           </div>
         } @else {
@@ -176,6 +203,8 @@ export class ArmazenamentoComponent {
   protected readonly erro = signal<string | null>(null);
   protected readonly dialogo = signal<Dialogo | null>(null);
   protected readonly paraEnviar = signal<File | File[] | null>([]);
+  /** Chaves marcadas na tabela: `key` dos arquivos e `prefix` das pastas. */
+  protected readonly selecionadas = signal<readonly string[]>([]);
 
   /** Monta pastas e arquivos do nível atual a partir das chaves, como um bucket faz. */
   protected readonly conteudo = computed<FileTableContent>(() => {
@@ -265,12 +294,26 @@ export class ArmazenamentoComponent {
   }
 
   excluir(entrada: FileTableEntry): void {
-    const alvo = isFileEntry(entrada) ? entrada.key : (entrada.prefix ?? `${this.pasta()}${entrada.name}/`);
-    this.objetos.update((lista) =>
-      lista.filter((o) => (isFileEntry(entrada) ? o.key !== alvo : !o.key.startsWith(alvo))),
-    );
+    this.removerChaves([fileTableEntryKey(entrada)]);
     this.fecharDialogo();
     this.avisos.mostrar('success', `"${entrada.name}" excluído.`);
+  }
+
+  /** A tabela só guarda as chaves; quem apaga (e limpa a seleção) é o app. */
+  excluirSelecionados(): void {
+    const total = this.selecionadas().length;
+    this.removerChaves(this.selecionadas());
+    this.selecionadas.set([]);
+    this.fecharDialogo();
+    this.avisos.mostrar('success', `${total} item(ns) excluído(s).`);
+  }
+
+  /** Remove arquivos pela chave exata e pastas pelo prefixo (chaves terminadas em '/'). */
+  private removerChaves(chaves: readonly string[]): void {
+    const removido = (key: string) =>
+      chaves.some((c) => key === c || (c.endsWith('/') && key.startsWith(c)));
+    this.objetos.update((lista) => lista.filter((o) => !removido(o.key)));
+    this.selecionadas.update((sel) => sel.filter((c) => !removido(c)));
   }
 
   enviar(): void {

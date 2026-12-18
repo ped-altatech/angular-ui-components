@@ -1,17 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AplicationAccessCard } from './aplication-access-card';
+import { UiAplicationAccessCard } from './aplication-access-card';
 
 describe('AplicationAccessCard', () => {
-  let component: AplicationAccessCard;
-  let fixture: ComponentFixture<AplicationAccessCard>;
+  let component: UiAplicationAccessCard;
+  let fixture: ComponentFixture<UiAplicationAccessCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AplicationAccessCard]
-    })
-      .compileComponents();
+      imports: [UiAplicationAccessCard],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(AplicationAccessCard);
+    fixture = TestBed.createComponent(UiAplicationAccessCard);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

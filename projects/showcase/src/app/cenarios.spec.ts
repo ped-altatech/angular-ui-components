@@ -88,6 +88,32 @@ describe('Cenários', () => {
     expect(el.querySelector('[aria-current="location"]')!.textContent).toContain('contratos');
   });
 
+  it('armazenamento: seleciona vários itens e exclui de uma vez', async () => {
+    const fixture = TestBed.createComponent(ArmazenamentoComponent);
+    await esperar(800);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    const nomes = () =>
+      Array.from(el.querySelectorAll('.name-label')).map((n) => n.textContent!.trim());
+
+    el.querySelector<HTMLInputElement>('input[aria-label="Selecionar imagens"]')!.click();
+    el.querySelector<HTMLInputElement>('input[aria-label="Selecionar backup.zip"]')!.click();
+    await fixture.whenStable();
+
+    const botao = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent!.includes('Excluir 2 selecionado(s)'),
+    )!;
+    botao.click();
+    await fixture.whenStable();
+    Array.from(document.querySelectorAll<HTMLButtonElement>('ui-modal button'))
+      .find((b) => b.textContent!.trim() === 'Excluir')!
+      .click();
+    await fixture.whenStable();
+
+    expect(nomes()).toEqual(['contratos', 'relatorio-outubro.xlsx']);
+    expect(el.querySelector('.storage-row-selected')).toBeNull();
+  });
+
   it('painel: troca o skeleton pelos gráficos', async () => {
     const fixture = TestBed.createComponent(PainelComponent);
     await fixture.whenStable();

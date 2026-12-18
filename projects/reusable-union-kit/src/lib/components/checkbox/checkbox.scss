@@ -1,5 +1,11 @@
+@use '../../styles/input-base' as base;
+
 :host {
   display: block;
+}
+
+.visually-hidden {
+  @include base.visually-hidden;
 }
 
 .checkbox {
