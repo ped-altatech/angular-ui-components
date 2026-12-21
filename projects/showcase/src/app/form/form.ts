@@ -31,6 +31,7 @@ import {
   UiPopup,
   UiSelect,
   UiSelectOption,
+  UiAlert,
 } from '../kit';
 import { Avisos, esperar } from '../shared/avisos';
 
@@ -102,6 +103,7 @@ const CIDADES: Record<string, string[]> = {
     UiInputPassword,
     UiPopup,
     UiSelect,
+    UiAlert,
   ],
   template: `
     <header class="page-header">
@@ -187,6 +189,10 @@ const CIDADES: Record<string, string[]> = {
       </ui-fieldset>
 
       <ui-fieldset title="Acesso" description="Crie uma senha para entrar na plataforma.">
+        <ui-alert
+          variant="info"
+          text="A senha não pode ser recuperada depois de criada. Se esquecer, será preciso redefini-la pelo e-mail cadastrado."
+        />
         <div class="grid-2">
           <ui-input-password
             id="senha"
@@ -218,6 +224,14 @@ const CIDADES: Record<string, string[]> = {
       </ui-fieldset>
 
       <ui-fieldset title="Documentos">
+        <ui-alert
+          variant="warning"
+          text="O comprovante precisa estar no seu nome e ter sido emitido nos
+          últimos 90 dias. Documentos fora desse prazo serão recusados na análise."
+        />
+        <!-- O comprovante precisa estar no seu nome e ter sido emitido nos
+          <strong>últimos 90 dias</strong>. Documentos fora desse prazo serão recusados na análise.
+        </ui-alert> -->
         <ui-input-file
           id="comprovante"
           label="Comprovante de residência"
@@ -237,6 +251,13 @@ const CIDADES: Record<string, string[]> = {
           hint="Opcional. Você pode cancelar quando quiser."
           [formField]="cadastro.novidades"
         />
+        @if (model().novidades) {
+          <ui-alert
+            variant="success"
+            [live]="true"
+            text="Pronto! Você vai receber no máximo um e-mail por semana."
+          />
+        }
         <ui-checkbox
           id="termos"
           label="Li e aceito os termos de uso"

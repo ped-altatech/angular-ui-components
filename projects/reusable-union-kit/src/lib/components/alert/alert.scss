@@ -1,0 +1,88 @@
+@use '../../styles/input-base' as base;
+
+// Cada tipo define as variáveis "internas" --_alert-*; quem usa a lib sobrescreve as --ui-alert-*.
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-alert-gap, 16px);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--ui-alert-padding, 16px 20px);
+  border: 1px solid var(--_alert-border);
+  border-left: var(--ui-alert-accent-width, 3px) solid var(--_alert-accent);
+  border-radius: var(--ui-alert-border-radius, 2px);
+  background: var(--_alert-background);
+  color: var(--ui-alert-color, var(--c9, #404040));
+  font-size: var(--ui-alert-font-size, 15px);
+  line-height: 1.5;
+}
+
+:host(.ui-alert-info) {
+  --_alert-background: var(--ui-alert-info-background, #e8f4fb);
+  --_alert-border: var(--ui-alert-info-border-color, #a9d2e3);
+  --_alert-accent: var(--ui-alert-info-accent-color, #1a6e7a);
+  --_alert-icon: var(--ui-alert-info-icon-color, #1a6e7a);
+  --_alert-icon-glyph: var(--ui-alert-info-icon-glyph-color, #fff);
+}
+
+:host(.ui-alert-warning) {
+  --_alert-background: var(--ui-alert-warning-background, #fef6dc);
+  --_alert-border: var(--ui-alert-warning-border-color, #f6e2a4);
+  --_alert-accent: var(--ui-alert-warning-accent-color, #f2c230);
+  --_alert-icon: var(--ui-alert-warning-icon-color, #f2c230);
+  --_alert-icon-glyph: var(--ui-alert-warning-icon-glyph-color, #3a2e00);
+}
+
+:host(.ui-alert-error) {
+  --_alert-background: var(--ui-alert-error-background, #fdecea);
+  --_alert-border: var(--ui-alert-error-border-color, #f3b8b2);
+  --_alert-accent: var(--ui-alert-error-accent-color, var(--erro, #b3261e));
+  --_alert-icon: var(--ui-alert-error-icon-color, var(--erro, #b3261e));
+  --_alert-icon-glyph: var(--ui-alert-error-icon-glyph-color, #fff);
+}
+
+:host(.ui-alert-success) {
+  --_alert-background: var(--ui-alert-success-background, #e9f6ec);
+  --_alert-border: var(--ui-alert-success-border-color, #a8d8b4);
+  --_alert-accent: var(--ui-alert-success-accent-color, #1e7b3a);
+  --_alert-icon: var(--ui-alert-success-icon-color, #1e7b3a);
+  --_alert-icon-glyph: var(--ui-alert-success-icon-glyph-color, #fff);
+}
+
+.alert-icon {
+  display: flex;
+  flex-shrink: 0;
+  // Centraliza o ícone na primeira linha do texto.
+  height: 1.5em;
+  align-items: center;
+
+  svg {
+    width: var(--ui-alert-icon-size, 20px);
+    height: var(--ui-alert-icon-size, 20px);
+  }
+}
+
+.alert-icon-circle {
+  fill: var(--_alert-icon);
+}
+
+.alert-icon-glyph {
+  fill: none;
+  stroke: var(--_alert-icon-glyph);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alert-icon-glyph-fill {
+  fill: var(--_alert-icon-glyph);
+}
+
+.alert-message {
+  flex: 1;
+  min-width: 0;
+}
+
+.visually-hidden {
+  @include base.visually-hidden;
+}

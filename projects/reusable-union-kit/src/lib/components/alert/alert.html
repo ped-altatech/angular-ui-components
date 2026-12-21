@@ -1,0 +1,30 @@
+<span class="alert-icon" aria-hidden="true">
+  <svg width="20" height="20" viewBox="0 0 20 20" focusable="false">
+    <circle class="alert-icon-circle" cx="10" cy="10" r="10" />
+    @switch (variant()) {
+      @case ('info') {
+        <circle class="alert-icon-glyph-fill" cx="10" cy="5.6" r="1.4" />
+        <path class="alert-icon-glyph" d="M10 9v6" />
+      }
+      @case ('warning') {
+        <path class="alert-icon-glyph" d="M10 5v6" />
+        <circle class="alert-icon-glyph-fill" cx="10" cy="14.6" r="1.4" />
+      }
+      @case ('error') {
+        <path class="alert-icon-glyph" d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" />
+      }
+      @case ('success') {
+        <path class="alert-icon-glyph" d="M5.8 10.4l2.8 2.8 5.6-5.8" />
+      }
+    }
+  </svg>
+</span>
+
+<div class="alert-message">
+  <span class="visually-hidden">{{ srLabel() }}: </span>
+  @if (text()) {
+    {{ text() }}
+  } @else {
+    <ng-content />
+  }
+</div>

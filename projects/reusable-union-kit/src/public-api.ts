@@ -18,6 +18,7 @@ export * from './lib/components/input-password/input-password';
 export * from './lib/components/input-search/input-search';
 export * from './lib/components/otp-input/otp-input';
 export * from './lib/components/select/select';
+export * from './lib/components/alert/alert';
 
 // Ações e navegação
 export * from './lib/components/breadcrumb/breadcrumb';
@@ -29,6 +30,7 @@ export * from './lib/components/pagination/pagination';
 export * from './lib/components/theme-toggle/theme-toggle';
 
 // Feedback e sobreposição
+export * from './lib/components/alert/alert';
 export * from './lib/components/modal/modal';
 export * from './lib/components/popup/popup';
 export * from './lib/components/skeleton/skeleton';

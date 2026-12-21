@@ -648,6 +648,50 @@ o clique no fundo). Ao abrir, o foco vai para o diálogo; ao fechar, volta para 
 | `--ui-modal-close-color`           | `var(--c8)`             | Cor do ícone fechar            |
 | `--ui-modal-focus-color`           | `var(--b10)`            | Contorno de foco               |
 
+### `ui-alert`
+
+Aviso com ícone e faixa colorida à esquerda, pensado para formulários: informa o usuário antes de
+ele preencher um campo. Tipos: `info` (padrão), `warning`, `error` e `success`. O texto vem por
+`text` ou pelo conteúdo (para usar negrito, links etc.).
+
+```html
+<ui-alert text="O versionamento não pode ser desativado com o Object Locking ativo." />
+<ui-checkbox id="versionamento" label="Versionamento" [formField]="form.versionamento" />
+
+<ui-alert variant="warning">
+  Ativar o Object Locking permite configurar os modos <strong>GOVERNANCE</strong> ou
+  <strong>COMPLIANCE</strong>.
+</ui-alert>
+<ui-checkbox id="lock" label="Object Locking" [formField]="form.lock" />
+```
+
+- Coloque o aviso **antes** do campo: quem usa teclado ou leitor de tela lê o aviso primeiro.
+- Leitores de tela ouvem o tipo antes do texto ("Atenção: ..."); troque com `typeLabel`.
+- Por padrão o aviso é estático (`role="note"`) e não interrompe a leitura ao carregar a página.
+- Se o aviso **aparece depois de uma ação** (ex.: `@if (form.lock().value())`), use
+  `[live]="true"` para ele ser anunciado na hora: `error` vira `role="alert"` e os outros,
+  `role="status"`.
+
+Cada tipo tem 5 variáveis, trocando `<tipo>` por `info`, `warning`, `error` ou `success`:
+
+| Variável                             | Padrão (info)  | Controla                      |
+| ------------------------------------ | -------------- | ----------------------------- |
+| `--ui-alert-<tipo>-background`       | `#e8f4fb`      | Fundo                         |
+| `--ui-alert-<tipo>-border-color`     | `#a9d2e3`      | Borda fina em volta           |
+| `--ui-alert-<tipo>-accent-color`     | `#1a6e7a`      | Faixa da esquerda             |
+| `--ui-alert-<tipo>-icon-color`       | `#1a6e7a`      | Círculo do ícone              |
+| `--ui-alert-<tipo>-icon-glyph-color` | `#fff`         | Símbolo dentro do ícone       |
+
+| Variável                    | Padrão          | Controla                        |
+| --------------------------- | --------------- | ------------------------------- |
+| `--ui-alert-color`          | `var(--c9)`     | Cor do texto                    |
+| `--ui-alert-font-size`      | `15px`          | Tamanho do texto                |
+| `--ui-alert-padding`        | `16px 20px`     | Espaçamento interno             |
+| `--ui-alert-gap`            | `16px`          | Espaço entre ícone e texto      |
+| `--ui-alert-accent-width`   | `3px`           | Largura da faixa da esquerda    |
+| `--ui-alert-border-radius`  | `2px`           | Arredondamento                  |
+| `--ui-alert-icon-size`      | `20px`          | Tamanho do ícone                |
+
 ### `ui-popup`
 
 ```html
