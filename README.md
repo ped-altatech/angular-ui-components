@@ -101,7 +101,8 @@ Tudo é importado de `'reusable-union-kit'`. Estilos de cada um: [docs/ESTILOS.m
 |                        | `UiMenu`              | `<ui-menu>`                            |
 |                        | `UiPagination`        | `<ui-pagination>`                      |
 |                        | `UiThemeToggle`       | `<ui-theme-toggle>`                    |
-| Feedback               | `UiModal`             | `<ui-modal>`                           |
+| Feedback               | `UiAlert`             | `<ui-alert>`                           |
+|                        | `UiModal`             | `<ui-modal>`                           |
 |                        | `UiPopup`             | `<ui-popup>`                           |
 |                        | `UiSkeleton`          | `<ui-skeleton>`                        |
 | Exibição de dados      | `UiBanner`            | `<ui-banner>`                          |

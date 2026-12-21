@@ -4054,6 +4054,140 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
+const TYPE_LABELS = {
+	info: "Informação",
+	warning: "Atenção",
+	error: "Erro",
+	success: "Sucesso"
+};
+var UiAlert = class UiAlert {
+	variant = input.required(...ngDevMode ? [{ debugName: "variant" }] : /* istanbul ignore next */ []);
+	text = input("", ...ngDevMode ? [{ debugName: "text" }] : /* istanbul ignore next */ []);
+	typeLabel = input("", ...ngDevMode ? [{ debugName: "typeLabel" }] : /* istanbul ignore next */ []);
+	live = input(false, ...ngDevMode ? [{ debugName: "live" }] : /* istanbul ignore next */ []);
+	role = computed(() => {
+		if (!this.live()) return "note";
+		return this.variant() === "error" ? "alert" : "status";
+	}, ...ngDevMode ? [{ debugName: "role" }] : /* istanbul ignore next */ []);
+	srLabel = computed(() => this.typeLabel() || TYPE_LABELS[this.variant()], ...ngDevMode ? [{ debugName: "srLabel" }] : /* istanbul ignore next */ []);
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.2.1",
+		ngImport: i0,
+		type: UiAlert,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.0.0",
+		version: "22.2.1",
+		type: UiAlert,
+		isStandalone: true,
+		selector: "ui-alert",
+		inputs: {
+			variant: {
+				classPropertyName: "variant",
+				publicName: "variant",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			text: {
+				classPropertyName: "text",
+				publicName: "text",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			typeLabel: {
+				classPropertyName: "typeLabel",
+				publicName: "typeLabel",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			live: {
+				classPropertyName: "live",
+				publicName: "live",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			}
+		},
+		host: {
+			properties: {
+				"class.ui-alert-info": "variant() === 'info'",
+				"class.ui-alert-warning": "variant() === 'warning'",
+				"class.ui-alert-error": "variant() === 'error'",
+				"class.ui-alert-success": "variant() === 'success'",
+				"attr.role": "role()"
+			},
+			classAttribute: "ui-alert"
+		},
+		ngImport: i0,
+		template: "<span class=\"alert-icon\" aria-hidden=\"true\">\n  <svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" focusable=\"false\">\n    <circle class=\"alert-icon-circle\" cx=\"10\" cy=\"10\" r=\"10\" />\n    @switch (variant()) {\n      @case ('info') {\n        <circle class=\"alert-icon-glyph-fill\" cx=\"10\" cy=\"5.6\" r=\"1.4\" />\n        <path class=\"alert-icon-glyph\" d=\"M10 9v6\" />\n      }\n      @case ('warning') {\n        <path class=\"alert-icon-glyph\" d=\"M10 5v6\" />\n        <circle class=\"alert-icon-glyph-fill\" cx=\"10\" cy=\"14.6\" r=\"1.4\" />\n      }\n      @case ('error') {\n        <path class=\"alert-icon-glyph\" d=\"M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4\" />\n      }\n      @case ('success') {\n        <path class=\"alert-icon-glyph\" d=\"M5.8 10.4l2.8 2.8 5.6-5.8\" />\n      }\n    }\n  </svg>\n</span>\n\n<div class=\"alert-message\">\n  <span class=\"visually-hidden\">{{ srLabel() }}: </span>\n  @if (text()) {\n    {{ text() }}\n  } @else {\n    <ng-content />\n  }\n</div>\n",
+		styles: [":host{display:flex;align-items:flex-start;gap:var(--ui-alert-gap, 16px);box-sizing:border-box;width:100%;padding:var(--ui-alert-padding, 16px 20px);border:1px solid var(--_alert-border);border-left:var(--ui-alert-accent-width, 3px) solid var(--_alert-accent);border-radius:var(--ui-alert-border-radius, 2px);background:var(--_alert-background);color:var(--ui-alert-color, var(--c9, #404040));font-size:var(--ui-alert-font-size, 15px);line-height:1.5}:host(.ui-alert-info){--_alert-background: var(--ui-alert-info-background, #e8f4fb);--_alert-border: var(--ui-alert-info-border-color, #a9d2e3);--_alert-accent: var(--ui-alert-info-accent-color, #1a6e7a);--_alert-icon: var(--ui-alert-info-icon-color, #1a6e7a);--_alert-icon-glyph: var(--ui-alert-info-icon-glyph-color, #fff)}:host(.ui-alert-warning){--_alert-background: var(--ui-alert-warning-background, #fef6dc);--_alert-border: var(--ui-alert-warning-border-color, #f6e2a4);--_alert-accent: var(--ui-alert-warning-accent-color, #f2c230);--_alert-icon: var(--ui-alert-warning-icon-color, #f2c230);--_alert-icon-glyph: var(--ui-alert-warning-icon-glyph-color, #3a2e00)}:host(.ui-alert-error){--_alert-background: var(--ui-alert-error-background, #fdecea);--_alert-border: var(--ui-alert-error-border-color, #f3b8b2);--_alert-accent: var(--ui-alert-error-accent-color, var(--erro, #b3261e));--_alert-icon: var(--ui-alert-error-icon-color, var(--erro, #b3261e));--_alert-icon-glyph: var(--ui-alert-error-icon-glyph-color, #fff)}:host(.ui-alert-success){--_alert-background: var(--ui-alert-success-background, #e9f6ec);--_alert-border: var(--ui-alert-success-border-color, #a8d8b4);--_alert-accent: var(--ui-alert-success-accent-color, #1e7b3a);--_alert-icon: var(--ui-alert-success-icon-color, #1e7b3a);--_alert-icon-glyph: var(--ui-alert-success-icon-glyph-color, #fff)}.alert-icon{display:flex;flex-shrink:0;height:1.5em;align-items:center}.alert-icon svg{width:var(--ui-alert-icon-size, 20px);height:var(--ui-alert-icon-size, 20px)}.alert-icon-circle{fill:var(--_alert-icon)}.alert-icon-glyph{fill:none;stroke:var(--_alert-icon-glyph);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.alert-icon-glyph-fill{fill:var(--_alert-icon-glyph)}.alert-message{flex:1;min-width:0}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}\n"],
+		changeDetection: i0.ChangeDetectionStrategy.OnPush
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.1",
+	ngImport: i0,
+	type: UiAlert,
+	decorators: [{
+		type: Component,
+		args: [{
+			imports: [],
+			selector: "ui-alert",
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			host: {
+				class: "ui-alert",
+				"[class.ui-alert-info]": "variant() === 'info'",
+				"[class.ui-alert-warning]": "variant() === 'warning'",
+				"[class.ui-alert-error]": "variant() === 'error'",
+				"[class.ui-alert-success]": "variant() === 'success'",
+				"[attr.role]": "role()"
+			},
+			template: "<span class=\"alert-icon\" aria-hidden=\"true\">\n  <svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" focusable=\"false\">\n    <circle class=\"alert-icon-circle\" cx=\"10\" cy=\"10\" r=\"10\" />\n    @switch (variant()) {\n      @case ('info') {\n        <circle class=\"alert-icon-glyph-fill\" cx=\"10\" cy=\"5.6\" r=\"1.4\" />\n        <path class=\"alert-icon-glyph\" d=\"M10 9v6\" />\n      }\n      @case ('warning') {\n        <path class=\"alert-icon-glyph\" d=\"M10 5v6\" />\n        <circle class=\"alert-icon-glyph-fill\" cx=\"10\" cy=\"14.6\" r=\"1.4\" />\n      }\n      @case ('error') {\n        <path class=\"alert-icon-glyph\" d=\"M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4\" />\n      }\n      @case ('success') {\n        <path class=\"alert-icon-glyph\" d=\"M5.8 10.4l2.8 2.8 5.6-5.8\" />\n      }\n    }\n  </svg>\n</span>\n\n<div class=\"alert-message\">\n  <span class=\"visually-hidden\">{{ srLabel() }}: </span>\n  @if (text()) {\n    {{ text() }}\n  } @else {\n    <ng-content />\n  }\n</div>\n",
+			styles: [":host{display:flex;align-items:flex-start;gap:var(--ui-alert-gap, 16px);box-sizing:border-box;width:100%;padding:var(--ui-alert-padding, 16px 20px);border:1px solid var(--_alert-border);border-left:var(--ui-alert-accent-width, 3px) solid var(--_alert-accent);border-radius:var(--ui-alert-border-radius, 2px);background:var(--_alert-background);color:var(--ui-alert-color, var(--c9, #404040));font-size:var(--ui-alert-font-size, 15px);line-height:1.5}:host(.ui-alert-info){--_alert-background: var(--ui-alert-info-background, #e8f4fb);--_alert-border: var(--ui-alert-info-border-color, #a9d2e3);--_alert-accent: var(--ui-alert-info-accent-color, #1a6e7a);--_alert-icon: var(--ui-alert-info-icon-color, #1a6e7a);--_alert-icon-glyph: var(--ui-alert-info-icon-glyph-color, #fff)}:host(.ui-alert-warning){--_alert-background: var(--ui-alert-warning-background, #fef6dc);--_alert-border: var(--ui-alert-warning-border-color, #f6e2a4);--_alert-accent: var(--ui-alert-warning-accent-color, #f2c230);--_alert-icon: var(--ui-alert-warning-icon-color, #f2c230);--_alert-icon-glyph: var(--ui-alert-warning-icon-glyph-color, #3a2e00)}:host(.ui-alert-error){--_alert-background: var(--ui-alert-error-background, #fdecea);--_alert-border: var(--ui-alert-error-border-color, #f3b8b2);--_alert-accent: var(--ui-alert-error-accent-color, var(--erro, #b3261e));--_alert-icon: var(--ui-alert-error-icon-color, var(--erro, #b3261e));--_alert-icon-glyph: var(--ui-alert-error-icon-glyph-color, #fff)}:host(.ui-alert-success){--_alert-background: var(--ui-alert-success-background, #e9f6ec);--_alert-border: var(--ui-alert-success-border-color, #a8d8b4);--_alert-accent: var(--ui-alert-success-accent-color, #1e7b3a);--_alert-icon: var(--ui-alert-success-icon-color, #1e7b3a);--_alert-icon-glyph: var(--ui-alert-success-icon-glyph-color, #fff)}.alert-icon{display:flex;flex-shrink:0;height:1.5em;align-items:center}.alert-icon svg{width:var(--ui-alert-icon-size, 20px);height:var(--ui-alert-icon-size, 20px)}.alert-icon-circle{fill:var(--_alert-icon)}.alert-icon-glyph{fill:none;stroke:var(--_alert-icon-glyph);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.alert-icon-glyph-fill{fill:var(--_alert-icon-glyph)}.alert-message{flex:1;min-width:0}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}\n"]
+		}]
+	}],
+	propDecorators: {
+		variant: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "variant",
+				required: true
+			}]
+		}],
+		text: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "text",
+				required: false
+			}]
+		}],
+		typeLabel: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "typeLabel",
+				required: false
+			}]
+		}],
+		live: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "live",
+				required: false
+			}]
+		}]
+	}
+});
 var UiBreadcrumb = class UiBreadcrumb {
 	router = inject(Router);
 	label = input("Navegação estrutural", ...ngDevMode ? [{ debugName: "label" }] : /* istanbul ignore next */ []);
@@ -7488,6 +7622,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-export { Card, UiAplicationAccessCard, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, fileTableEntryKey, formatBytes, isFileEntry };
+export { Card, UiAlert, UiAplicationAccessCard, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, fileTableEntryKey, formatBytes, isFileEntry };
 
 //# sourceMappingURL=reusable-union-kit.mjs.map

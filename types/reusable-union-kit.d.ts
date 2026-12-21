@@ -36,7 +36,7 @@ export declare class UiAutocomplete implements FormValueControl<string | null> {
   readonly hasInvalidValue: import("@angular/core").WritableSignal<boolean>;
   protected readonly listboxId: import("@angular/core").Signal<string>;
   protected readonly showPanel: import("@angular/core").Signal<boolean>;
-  protected readonly panelState: import("@angular/core").Signal<"loading" | "error" | "empty" | "options">;
+  protected readonly panelState: import("@angular/core").Signal<"error" | "loading" | "empty" | "options">;
   protected readonly showErrors: import("@angular/core").Signal<boolean>;
   protected readonly displayedErrors: import("@angular/core").Signal<readonly ValidationError[]>;
   protected readonly describedBy: import("@angular/core").Signal<string | null>;
@@ -1249,6 +1249,38 @@ export declare class UiSelect implements FormValueControl<UiSelectValue> {
     "selectionChange": "selectionChange";
   }, never, never, true, never>;
 }
+export type UiAlertType = 'info' | 'warning' | 'error' | 'success';
+export declare class UiAlert {
+  readonly variant: import("@angular/core").InputSignal<UiAlertType>;
+  readonly text: import("@angular/core").InputSignal<string>;
+  readonly typeLabel: import("@angular/core").InputSignal<string>;
+  readonly live: import("@angular/core").InputSignal<boolean>;
+  protected readonly role: import("@angular/core").Signal<"note" | "alert" | "status">;
+  protected readonly srLabel: import("@angular/core").Signal<string>;
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiAlert, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiAlert, "ui-alert", never, {
+    "variant": {
+      "alias": "variant";
+      "required": true;
+      "isSignal": true;
+    };
+    "text": {
+      "alias": "text";
+      "required": false;
+      "isSignal": true;
+    };
+    "typeLabel": {
+      "alias": "typeLabel";
+      "required": false;
+      "isSignal": true;
+    };
+    "live": {
+      "alias": "live";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {}, never, ["*"], true, never>;
+}
 export interface UiBreadcrumbItem {
   label: string;
   url: string;
@@ -1757,7 +1789,7 @@ export declare class UiFileTable {
   private readonly visibleSelectedCount;
   protected readonly allSelected: import("@angular/core").Signal<boolean>;
   protected readonly someSelected: import("@angular/core").Signal<boolean>;
-  protected readonly tableState: import("@angular/core").Signal<"loading" | "error" | "empty" | "invalid" | "content">;
+  protected readonly tableState: import("@angular/core").Signal<"error" | "loading" | "empty" | "invalid" | "content">;
   /** Quantidade de colunas, para o `colspan` das linhas de estado. */
   protected readonly columnCount: import("@angular/core").Signal<4 | 5>;
   protected isSelected(entry: FileTableEntry): boolean;
@@ -2008,7 +2040,7 @@ export declare class UiTable<T> {
   private readonly tableId;
   protected readonly cellTemplateMap: import("@angular/core").Signal<Map<string, TemplateRef<UiTableCellContext<any>>>>;
   /** O cabeçalho é sempre exibido; só o corpo muda conforme o estado. */
-  protected readonly bodyState: import("@angular/core").Signal<"loading" | "error" | "empty" | "content">;
+  protected readonly bodyState: import("@angular/core").Signal<"error" | "loading" | "empty" | "content">;
   protected readonly colspan: import("@angular/core").Signal<number>;
   /** Itens do menu por linha, calculados uma vez por mudança de `rows`/`actions`. */
   protected readonly menuItems: import("@angular/core").Signal<Map<T, UiMenuItem[]>>;
@@ -2216,7 +2248,7 @@ export declare class UiDashboardLayout {
   /** Gaveta do menu no celular. */
   readonly mobileOpen: import("@angular/core").WritableSignal<boolean>;
   protected readonly sidebarId: string;
-  protected readonly userState: import("@angular/core").Signal<"loading" | "error" | "content" | "none">;
+  protected readonly userState: import("@angular/core").Signal<"error" | "loading" | "content" | "none">;
   protected readonly initials: import("@angular/core").Signal<string>;
   toggle(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<UiDashboardLayout, never>;
