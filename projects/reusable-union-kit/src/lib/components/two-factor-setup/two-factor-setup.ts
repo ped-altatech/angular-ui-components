@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
-import { UiButton, UiModal } from 'reusable-union-kit';
+import { UiButton } from '../button/button';
+import { UiModal } from '../modal/modal';
 import { CodeStep } from './code-step/code-step';
 import { PasswordStep } from './password-step/password-step';
 import {

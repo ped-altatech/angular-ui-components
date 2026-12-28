@@ -1,6 +1,7 @@
 import { Component, input, output, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { UiButton, UiInputPassword } from 'reusable-union-kit';
+import { UiButton } from '../../button/button';
+import { UiInputPassword } from '../../input-password/input-password';
 import { UiTwoFactorSetupTexts } from '../two-factor-setup.types';
 
 @Component({

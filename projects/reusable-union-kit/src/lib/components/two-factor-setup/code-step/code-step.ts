@@ -1,5 +1,7 @@
 import { Component, DOCUMENT, inject, input, output, signal } from '@angular/core';
-import { UiButton, UiCopyTextButton, UiOtpInput } from 'reusable-union-kit';
+import { UiButton } from '../../button/button';
+import { UiCopyTextButton } from '../../copy-text-button/copy-text-button';
+import { UiOtpInput } from '../../otp-input/otp-input';
 import { UiTwoFactorSetupTexts } from '../two-factor-setup.types';
 
 @Component({
