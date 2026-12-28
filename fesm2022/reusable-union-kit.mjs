@@ -1,9 +1,10 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, HostListener, Injector, PLATFORM_ID, TemplateRef, afterNextRender, computed, contentChild, contentChildren, effect, inject, input, linkedSignal, model, output, signal, untracked, viewChild, viewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, Directive, ElementRef, HostListener, Injector, PLATFORM_ID, TemplateRef, afterNextRender, computed, contentChild, contentChildren, effect, inject, input, linkedSignal, model, output, signal, untracked, viewChild, viewChildren } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from "@angular/router";
 import { filter } from "rxjs";
-import { DOCUMENT, DatePipe, NgOptimizedImage, NgTemplateOutlet, isPlatformBrowser } from "@angular/common";
+import { DOCUMENT as DOCUMENT$1, DatePipe, NgOptimizedImage, NgTemplateOutlet, isPlatformBrowser } from "@angular/common";
+import { FormField, FormRoot, form, required } from "@angular/forms/signals";
 var UiField = class UiField {
 	id = input.required(...ngDevMode ? [{ debugName: "id" }] : /* istanbul ignore next */ []);
 	label = input.required(...ngDevMode ? [{ debugName: "label" }] : /* istanbul ignore next */ []);
@@ -13,7 +14,7 @@ var UiField = class UiField {
 	showErrors = input(false, ...ngDevMode ? [{ debugName: "showErrors" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiField,
 		deps: [],
@@ -21,7 +22,7 @@ var UiField = class UiField {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiField,
 		isStandalone: true,
 		selector: "ui-field",
@@ -78,7 +79,7 @@ var UiField = class UiField {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiField,
 	decorators: [{
@@ -281,7 +282,7 @@ var UiAutocomplete = class UiAutocomplete {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiAutocomplete,
 		deps: [],
@@ -289,7 +290,7 @@ var UiAutocomplete = class UiAutocomplete {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiAutocomplete,
 		isStandalone: true,
 		selector: "ui-autocomplete",
@@ -455,7 +456,7 @@ var UiAutocomplete = class UiAutocomplete {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiAutocomplete,
 	decorators: [{
@@ -664,7 +665,7 @@ var UiCheckbox = class UiCheckbox {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiCheckbox,
 		deps: [],
@@ -672,7 +673,7 @@ var UiCheckbox = class UiCheckbox {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiCheckbox,
 		isStandalone: true,
 		selector: "ui-checkbox",
@@ -782,7 +783,7 @@ var UiCheckbox = class UiCheckbox {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiCheckbox,
 	decorators: [{
@@ -1063,7 +1064,7 @@ var UiDateRangePicker = class UiDateRangePicker {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiDateRangePicker,
 		deps: [],
@@ -1071,7 +1072,7 @@ var UiDateRangePicker = class UiDateRangePicker {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiDateRangePicker,
 		isStandalone: true,
 		selector: "ui-date-range-picker",
@@ -1190,7 +1191,7 @@ var UiDateRangePicker = class UiDateRangePicker {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiDateRangePicker,
 	decorators: [{
@@ -1315,7 +1316,7 @@ var UiFieldset = class UiFieldset {
 	description = input("", ...ngDevMode ? [{ debugName: "description" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiFieldset,
 		deps: [],
@@ -1323,7 +1324,7 @@ var UiFieldset = class UiFieldset {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiFieldset,
 		isStandalone: true,
 		selector: "ui-fieldset",
@@ -1351,7 +1352,7 @@ var UiFieldset = class UiFieldset {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiFieldset,
 	decorators: [{
@@ -1412,7 +1413,7 @@ var UiInput = class UiInput {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiInput,
 		deps: [],
@@ -1420,7 +1421,7 @@ var UiInput = class UiInput {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiInput,
 		isStandalone: true,
 		selector: "ui-input",
@@ -1564,7 +1565,7 @@ var UiInput = class UiInput {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiInput,
 	decorators: [{
@@ -1822,7 +1823,7 @@ var UiInputDate = class UiInputDate {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiInputDate,
 		deps: [],
@@ -1830,7 +1831,7 @@ var UiInputDate = class UiInputDate {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiInputDate,
 		isStandalone: true,
 		selector: "ui-input-date",
@@ -1953,7 +1954,7 @@ var UiInputDate = class UiInputDate {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiInputDate,
 	decorators: [{
@@ -2193,7 +2194,7 @@ var UiInputFile = class UiInputFile {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiInputFile,
 		deps: [],
@@ -2201,7 +2202,7 @@ var UiInputFile = class UiInputFile {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiInputFile,
 		isStandalone: true,
 		selector: "ui-input-file",
@@ -2374,7 +2375,7 @@ var UiInputFile = class UiInputFile {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiInputFile,
 	decorators: [{
@@ -2608,7 +2609,7 @@ var UiInputNumber = class UiInputNumber {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiInputNumber,
 		deps: [],
@@ -2616,7 +2617,7 @@ var UiInputNumber = class UiInputNumber {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiInputNumber,
 		isStandalone: true,
 		selector: "ui-input-number",
@@ -2767,7 +2768,7 @@ var UiInputNumber = class UiInputNumber {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiInputNumber,
 	decorators: [{
@@ -2961,7 +2962,7 @@ var UiInputPassword = class UiInputPassword {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiInputPassword,
 		deps: [],
@@ -2969,7 +2970,7 @@ var UiInputPassword = class UiInputPassword {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiInputPassword,
 		isStandalone: true,
 		selector: "ui-input-password",
@@ -3120,7 +3121,7 @@ var UiInputPassword = class UiInputPassword {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiInputPassword,
 	decorators: [{
@@ -3300,7 +3301,7 @@ var UiInputSearch = class UiInputSearch {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiInputSearch,
 		deps: [],
@@ -3308,7 +3309,7 @@ var UiInputSearch = class UiInputSearch {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiInputSearch,
 		isStandalone: true,
 		selector: "ui-input-search",
@@ -3384,7 +3385,7 @@ var UiInputSearch = class UiInputSearch {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiInputSearch,
 	decorators: [{
@@ -3547,7 +3548,7 @@ var UiOtpInput = class UiOtpInput {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiOtpInput,
 		deps: [],
@@ -3555,7 +3556,7 @@ var UiOtpInput = class UiOtpInput {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiOtpInput,
 		isStandalone: true,
 		selector: "ui-otp-input",
@@ -3611,7 +3612,7 @@ var UiOtpInput = class UiOtpInput {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiOtpInput,
 	decorators: [{
@@ -3790,7 +3791,7 @@ var UiSelect = class UiSelect {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiSelect,
 		deps: [],
@@ -3798,7 +3799,7 @@ var UiSelect = class UiSelect {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiSelect,
 		isStandalone: true,
 		selector: "ui-select",
@@ -3922,7 +3923,7 @@ var UiSelect = class UiSelect {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiSelect,
 	decorators: [{
@@ -4072,7 +4073,7 @@ var UiAlert = class UiAlert {
 	srLabel = computed(() => this.typeLabel() || TYPE_LABELS[this.variant()], ...ngDevMode ? [{ debugName: "srLabel" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiAlert,
 		deps: [],
@@ -4080,7 +4081,7 @@ var UiAlert = class UiAlert {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiAlert,
 		isStandalone: true,
 		selector: "ui-alert",
@@ -4132,7 +4133,7 @@ var UiAlert = class UiAlert {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiAlert,
 	decorators: [{
@@ -4212,7 +4213,7 @@ var UiBreadcrumb = class UiBreadcrumb {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiBreadcrumb,
 		deps: [],
@@ -4220,7 +4221,7 @@ var UiBreadcrumb = class UiBreadcrumb {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiBreadcrumb,
 		isStandalone: true,
 		selector: "ui-breadcrumb",
@@ -4259,6 +4260,7 @@ var UiBreadcrumb = class UiBreadcrumb {
 				"skipLocationChange",
 				"replaceUrl",
 				"browserUrl",
+				"scroll",
 				"routerLink"
 			]
 		}],
@@ -4267,7 +4269,7 @@ var UiBreadcrumb = class UiBreadcrumb {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiBreadcrumb,
 	decorators: [{
@@ -4330,7 +4332,7 @@ var UiBreadcrumbTable = class UiBreadcrumbTable {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiBreadcrumbTable,
 		deps: [],
@@ -4338,7 +4340,7 @@ var UiBreadcrumbTable = class UiBreadcrumbTable {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiBreadcrumbTable,
 		isStandalone: true,
 		selector: "ui-breadcrumb-table",
@@ -4395,7 +4397,7 @@ var UiBreadcrumbTable = class UiBreadcrumbTable {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiBreadcrumbTable,
 	decorators: [{
@@ -4468,7 +4470,7 @@ var UiButton = class UiButton {
 	size = input("md", ...ngDevMode ? [{ debugName: "size" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiButton,
 		deps: [],
@@ -4476,7 +4478,7 @@ var UiButton = class UiButton {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiButton,
 		isStandalone: true,
 		selector: "button[ui-button], a[ui-button]",
@@ -4515,7 +4517,7 @@ var UiButton = class UiButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiButton,
 	decorators: [{
@@ -4583,7 +4585,7 @@ var UiCopyTextButton = class UiCopyTextButton {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiCopyTextButton,
 		deps: [],
@@ -4591,7 +4593,7 @@ var UiCopyTextButton = class UiCopyTextButton {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiCopyTextButton,
 		isStandalone: true,
 		selector: "ui-copy-text-button",
@@ -4637,7 +4639,7 @@ var UiCopyTextButton = class UiCopyTextButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiCopyTextButton,
 	decorators: [{
@@ -4796,7 +4798,7 @@ var UiMenu = class UiMenu {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiMenu,
 		deps: [],
@@ -4804,7 +4806,7 @@ var UiMenu = class UiMenu {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiMenu,
 		isStandalone: true,
 		selector: "ui-menu",
@@ -4859,7 +4861,7 @@ var UiMenu = class UiMenu {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiMenu,
 	decorators: [{
@@ -4950,7 +4952,7 @@ var UiPagination = class UiPagination {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiPagination,
 		deps: [],
@@ -4958,7 +4960,7 @@ var UiPagination = class UiPagination {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiPagination,
 		isStandalone: true,
 		selector: "ui-pagination",
@@ -5029,7 +5031,7 @@ var UiPagination = class UiPagination {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiPagination,
 	decorators: [{
@@ -5162,7 +5164,7 @@ var UiThemeToggle = class UiThemeToggle {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiThemeToggle,
 		deps: [],
@@ -5170,7 +5172,7 @@ var UiThemeToggle = class UiThemeToggle {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiThemeToggle,
 		isStandalone: true,
 		selector: "ui-theme-toggle",
@@ -5189,7 +5191,7 @@ var UiThemeToggle = class UiThemeToggle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiThemeToggle,
 	decorators: [{
@@ -5220,7 +5222,7 @@ var UiModal = class UiModal {
 	close = output();
 	dialog = viewChild.required("dialog", ...ngDevMode ? [{ debugName: "dialog" }] : /* istanbul ignore next */ []);
 	constructor() {
-		const document = inject(DOCUMENT);
+		const document = inject(DOCUMENT$1);
 		let previousFocus = null;
 		afterNextRender(() => {
 			previousFocus = document.activeElement;
@@ -5233,7 +5235,7 @@ var UiModal = class UiModal {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiModal,
 		deps: [],
@@ -5241,7 +5243,7 @@ var UiModal = class UiModal {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.2.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiModal,
 		isStandalone: true,
 		selector: "ui-modal",
@@ -5292,7 +5294,7 @@ var UiModal = class UiModal {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiModal,
 	decorators: [{
@@ -5364,7 +5366,7 @@ var UiPopup = class UiPopup {
 	closed = output();
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiPopup,
 		deps: [],
@@ -5372,7 +5374,7 @@ var UiPopup = class UiPopup {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiPopup,
 		isStandalone: true,
 		selector: "ui-popup",
@@ -5418,7 +5420,7 @@ var UiPopup = class UiPopup {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiPopup,
 	decorators: [{
@@ -5477,7 +5479,7 @@ var UiSkeleton = class UiSkeleton {
 	blocks = computed(() => Array.from({ length: Math.max(this.quantity(), 0) }, (_, index) => index), ...ngDevMode ? [{ debugName: "blocks" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiSkeleton,
 		deps: [],
@@ -5485,7 +5487,7 @@ var UiSkeleton = class UiSkeleton {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiSkeleton,
 		isStandalone: true,
 		selector: "ui-skeleton",
@@ -5528,7 +5530,7 @@ var UiSkeleton = class UiSkeleton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiSkeleton,
 	decorators: [{
@@ -5574,6 +5576,99 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
+var UiNoContent = class UiNoContent {
+	text = input.required(...ngDevMode ? [{ debugName: "text" }] : /* istanbul ignore next */ []);
+	img = input.required(...ngDevMode ? [{ debugName: "img" }] : /* istanbul ignore next */ []);
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.3.4",
+		ngImport: i0,
+		type: UiNoContent,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.1.0",
+		version: "22.3.4",
+		type: UiNoContent,
+		isStandalone: true,
+		selector: "ui-no-content",
+		inputs: {
+			text: {
+				classPropertyName: "text",
+				publicName: "text",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			img: {
+				classPropertyName: "img",
+				publicName: "img",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			}
+		},
+		ngImport: i0,
+		template: "<div class=\"no-content\">\r\n  <img [ngSrc]=\"img().src\" [alt]=\"img().alt\" [height]=\"img().height\" [width]=\"img().width\" />\r\n  <span>{{ text() }}</span>\r\n</div>\r\n",
+		styles: [".no-content{padding:2rem;text-align:center;color:#666;display:flex;justify-items:center;height:59vh;justify-content:center;align-items:center;flex-direction:column}.no-content>img{width:50px;height:50px}.no-content>span{margin-top:10px}\n"],
+		dependencies: [{
+			kind: "directive",
+			type: NgOptimizedImage,
+			selector: "img[ngSrc]",
+			inputs: [
+				"ngSrc",
+				"ngSrcset",
+				"sizes",
+				"width",
+				"height",
+				"decoding",
+				"loading",
+				"priority",
+				"loaderParams",
+				"disableOptimizedSrcset",
+				"fill",
+				"placeholder",
+				"placeholderConfig",
+				"src",
+				"srcset"
+			]
+		}]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.4",
+	ngImport: i0,
+	type: UiNoContent,
+	decorators: [{
+		type: Component,
+		args: [{
+			imports: [NgOptimizedImage],
+			selector: "ui-no-content",
+			template: "<div class=\"no-content\">\r\n  <img [ngSrc]=\"img().src\" [alt]=\"img().alt\" [height]=\"img().height\" [width]=\"img().width\" />\r\n  <span>{{ text() }}</span>\r\n</div>\r\n",
+			styles: [".no-content{padding:2rem;text-align:center;color:#666;display:flex;justify-items:center;height:59vh;justify-content:center;align-items:center;flex-direction:column}.no-content>img{width:50px;height:50px}.no-content>span{margin-top:10px}\n"]
+		}]
+	}],
+	propDecorators: {
+		text: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "text",
+				required: true
+			}]
+		}],
+		img: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "img",
+				required: true
+			}]
+		}]
+	}
+});
 var UiBanner = class UiBanner {
 	heading = input.required(...ngDevMode ? [{ debugName: "heading" }] : /* istanbul ignore next */ []);
 	subtitle = input("", ...ngDevMode ? [{ debugName: "subtitle" }] : /* istanbul ignore next */ []);
@@ -5587,7 +5682,7 @@ var UiBanner = class UiBanner {
 	buttonClick = output();
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiBanner,
 		deps: [],
@@ -5595,7 +5690,7 @@ var UiBanner = class UiBanner {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiBanner,
 		isStandalone: true,
 		selector: "ui-banner",
@@ -5700,7 +5795,7 @@ var UiBanner = class UiBanner {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiBanner,
 	decorators: [{
@@ -5870,7 +5965,7 @@ var UiFileTable = class UiFileTable {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiFileTable,
 		deps: [],
@@ -5878,7 +5973,7 @@ var UiFileTable = class UiFileTable {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiFileTable,
 		isStandalone: true,
 		selector: "ui-file-table",
@@ -6061,7 +6156,7 @@ var UiFileTable = class UiFileTable {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiFileTable,
 	decorators: [{
@@ -6242,7 +6337,7 @@ var UiColumnGraph = class UiColumnGraph {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiColumnGraph,
 		deps: [],
@@ -6250,7 +6345,7 @@ var UiColumnGraph = class UiColumnGraph {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiColumnGraph,
 		isStandalone: true,
 		selector: "ui-column-graph",
@@ -6293,7 +6388,7 @@ var UiColumnGraph = class UiColumnGraph {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiColumnGraph,
 	decorators: [{
@@ -6353,7 +6448,7 @@ var UiPieChart = class UiPieChart {
 	}, ...ngDevMode ? [{ debugName: "percentage" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiPieChart,
 		deps: [],
@@ -6361,7 +6456,7 @@ var UiPieChart = class UiPieChart {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiPieChart,
 		isStandalone: true,
 		selector: "ui-pie-chart",
@@ -6390,7 +6485,7 @@ var UiPieChart = class UiPieChart {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiPieChart,
 	decorators: [{
@@ -6434,7 +6529,7 @@ var UiTableCell = class UiTableCell {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiTableCell,
 		deps: [],
@@ -6442,7 +6537,7 @@ var UiTableCell = class UiTableCell {
 	});
 	static ɵdir = i0.ɵɵngDeclareDirective({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiTableCell,
 		isStandalone: true,
 		selector: "ng-template[uiTableCell]",
@@ -6458,7 +6553,7 @@ var UiTableCell = class UiTableCell {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiTableCell,
 	decorators: [{
@@ -6481,7 +6576,7 @@ var UiTableDetail = class UiTableDetail {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiTableDetail,
 		deps: [],
@@ -6489,7 +6584,7 @@ var UiTableDetail = class UiTableDetail {
 	});
 	static ɵdir = i0.ɵɵngDeclareDirective({
 		minVersion: "14.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiTableDetail,
 		isStandalone: true,
 		selector: "ng-template[uiTableDetail]",
@@ -6498,7 +6593,7 @@ var UiTableDetail = class UiTableDetail {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiTableDetail,
 	decorators: [{
@@ -6578,7 +6673,7 @@ var UiTable = class UiTable {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiTable,
 		deps: [],
@@ -6586,7 +6681,7 @@ var UiTable = class UiTable {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiTable,
 		isStandalone: true,
 		selector: "ui-table",
@@ -6742,7 +6837,7 @@ var UiTable = class UiTable {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiTable,
 	decorators: [{
@@ -6908,7 +7003,7 @@ var Card = class Card {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: Card,
 		deps: [],
@@ -6916,7 +7011,7 @@ var Card = class Card {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: Card,
 		isStandalone: true,
 		selector: "ui-card",
@@ -6959,40 +7054,19 @@ var Card = class Card {
 		},
 		outputs: { actionSelected: "actionSelected" },
 		ngImport: i0,
-		template: "<div class=\"card\">\r\n  <div class=\"first-block\">\r\n    <div class=\"informative\">\r\n      @for (item of informative(); track item.title) {\r\n        <span>\r\n          {{ item.title }}\r\n          <strong>{{ item.description }}</strong>\r\n        </span>\r\n      }\r\n    </div>\r\n    <div class=\"actions\">\r\n      @if (status()) {\r\n        <strong class=\"status\" [class]=\"status()?.style\">\r\n          {{ status()?.title }}\r\n        </strong>\r\n      }\r\n      <button\r\n        ui-button\r\n        type=\"button\"\r\n        variant=\"expand\"\r\n        [attr.aria-expanded]=\"open()\"\r\n        (click)=\"toggleOpen()\"\r\n      >\r\n        <img\r\n          [ngSrc]=\"open() ? imgExpandBtn().open : imgExpandBtn().closed\"\r\n          alt=\"image btn expand\"\r\n          width=\"14\"\r\n          height=\"14\"\r\n        />\r\n      </button>\r\n    </div>\r\n  </div>\r\n  @if (open()) {\r\n    <section class=\"section\">\r\n      <div class=\"btn-actions\">\r\n        @for (action of visibleActions(); track action.id) {\r\n          <button\r\n            ui-button\r\n            size=\"sm\"\r\n            [variant]=\"selectedActionId() === action.id ? 'primary' : 'secondary'\"\r\n            (click)=\"selectAction(action)\"\r\n          >\r\n            {{ action.label }}\r\n          </button>\r\n        }\r\n      </div>\r\n      <ng-content />\r\n    </section>\r\n  }\r\n</div>\r\n",
+		template: "<div class=\"card\">\r\n  <div class=\"first-block\">\r\n    <div class=\"informative\">\r\n      @for (item of informative(); track item.title) {\r\n        <span>\r\n          {{ item.title }}\r\n          <strong>{{ item.description }}</strong>\r\n        </span>\r\n      }\r\n    </div>\r\n    <div class=\"actions\">\r\n      <ng-content />\r\n    </div>\r\n  </div>\r\n  @if (open()) {\r\n    <section class=\"section\">\r\n      <div class=\"btn-actions\">\r\n        @for (action of visibleActions(); track action.id) {\r\n          <button\r\n            ui-button\r\n            size=\"sm\"\r\n            [variant]=\"selectedActionId() === action.id ? 'primary' : 'secondary'\"\r\n            (click)=\"selectAction(action)\"\r\n          >\r\n            {{ action.label }}\r\n          </button>\r\n        }\r\n      </div>\r\n      <ng-content />\r\n    </section>\r\n  }\r\n</div>\r\n",
 		styles: [".card{background-color:var(--b-white);border:1px solid var(--b0);padding:30px;border-radius:25px;margin-bottom:20px}.first-block{display:flex;justify-content:space-between;align-items:center}.first-block>.informative>span{display:flex;color:var(--c8);font-size:14px;font-weight:500}.first-block>.informative>span>strong{color:var(--c7);font-size:14px;font-weight:400;margin-left:4px;word-break:break-word;white-space:normal;max-width:700px}.first-block>.informative>span+span{margin-top:14px}.first-block>.actions{display:flex;width:100%;max-width:380px;justify-content:flex-end}.first-block>.actions>button{margin-left:4px}.section{background-color:var(--white);border:1px solid var(--b0);border-radius:12px;display:grid;gap:24px;margin-top:28px;padding:12px 20px 20px}.section>.btn-actions{display:flex}.section>.btn-actions>button+button{margin-left:10px}\n"],
 		dependencies: [{
 			kind: "component",
 			type: UiButton,
 			selector: "button[ui-button], a[ui-button]",
 			inputs: ["variant", "size"]
-		}, {
-			kind: "directive",
-			type: NgOptimizedImage,
-			selector: "img[ngSrc]",
-			inputs: [
-				"ngSrc",
-				"ngSrcset",
-				"sizes",
-				"width",
-				"height",
-				"decoding",
-				"loading",
-				"priority",
-				"loaderParams",
-				"disableOptimizedSrcset",
-				"fill",
-				"placeholder",
-				"placeholderConfig",
-				"src",
-				"srcset"
-			]
 		}]
 	});
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: Card,
 	decorators: [{
@@ -7000,7 +7074,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			imports: [UiButton, NgOptimizedImage],
 			selector: "ui-card",
-			template: "<div class=\"card\">\r\n  <div class=\"first-block\">\r\n    <div class=\"informative\">\r\n      @for (item of informative(); track item.title) {\r\n        <span>\r\n          {{ item.title }}\r\n          <strong>{{ item.description }}</strong>\r\n        </span>\r\n      }\r\n    </div>\r\n    <div class=\"actions\">\r\n      @if (status()) {\r\n        <strong class=\"status\" [class]=\"status()?.style\">\r\n          {{ status()?.title }}\r\n        </strong>\r\n      }\r\n      <button\r\n        ui-button\r\n        type=\"button\"\r\n        variant=\"expand\"\r\n        [attr.aria-expanded]=\"open()\"\r\n        (click)=\"toggleOpen()\"\r\n      >\r\n        <img\r\n          [ngSrc]=\"open() ? imgExpandBtn().open : imgExpandBtn().closed\"\r\n          alt=\"image btn expand\"\r\n          width=\"14\"\r\n          height=\"14\"\r\n        />\r\n      </button>\r\n    </div>\r\n  </div>\r\n  @if (open()) {\r\n    <section class=\"section\">\r\n      <div class=\"btn-actions\">\r\n        @for (action of visibleActions(); track action.id) {\r\n          <button\r\n            ui-button\r\n            size=\"sm\"\r\n            [variant]=\"selectedActionId() === action.id ? 'primary' : 'secondary'\"\r\n            (click)=\"selectAction(action)\"\r\n          >\r\n            {{ action.label }}\r\n          </button>\r\n        }\r\n      </div>\r\n      <ng-content />\r\n    </section>\r\n  }\r\n</div>\r\n",
+			template: "<div class=\"card\">\r\n  <div class=\"first-block\">\r\n    <div class=\"informative\">\r\n      @for (item of informative(); track item.title) {\r\n        <span>\r\n          {{ item.title }}\r\n          <strong>{{ item.description }}</strong>\r\n        </span>\r\n      }\r\n    </div>\r\n    <div class=\"actions\">\r\n      <ng-content />\r\n    </div>\r\n  </div>\r\n  @if (open()) {\r\n    <section class=\"section\">\r\n      <div class=\"btn-actions\">\r\n        @for (action of visibleActions(); track action.id) {\r\n          <button\r\n            ui-button\r\n            size=\"sm\"\r\n            [variant]=\"selectedActionId() === action.id ? 'primary' : 'secondary'\"\r\n            (click)=\"selectAction(action)\"\r\n          >\r\n            {{ action.label }}\r\n          </button>\r\n        }\r\n      </div>\r\n      <ng-content />\r\n    </section>\r\n  }\r\n</div>\r\n",
 			styles: [".card{background-color:var(--b-white);border:1px solid var(--b0);padding:30px;border-radius:25px;margin-bottom:20px}.first-block{display:flex;justify-content:space-between;align-items:center}.first-block>.informative>span{display:flex;color:var(--c8);font-size:14px;font-weight:500}.first-block>.informative>span>strong{color:var(--c7);font-size:14px;font-weight:400;margin-left:4px;word-break:break-word;white-space:normal;max-width:700px}.first-block>.informative>span+span{margin-top:14px}.first-block>.actions{display:flex;width:100%;max-width:380px;justify-content:flex-end}.first-block>.actions>button{margin-left:4px}.section{background-color:var(--white);border:1px solid var(--b0);border-radius:12px;display:grid;gap:24px;margin-top:28px;padding:12px 20px 20px}.section>.btn-actions{display:flex}.section>.btn-actions>button+button{margin-left:10px}\n"]
 		}]
 	}],
@@ -7055,7 +7129,7 @@ var UiAuthLayout = class UiAuthLayout {
 	panel = input.required(...ngDevMode ? [{ debugName: "panel" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiAuthLayout,
 		deps: [],
@@ -7063,7 +7137,7 @@ var UiAuthLayout = class UiAuthLayout {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiAuthLayout,
 		isStandalone: true,
 		selector: "ui-layout-auth",
@@ -7104,7 +7178,7 @@ var UiAuthLayout = class UiAuthLayout {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiAuthLayout,
 	decorators: [{
@@ -7161,7 +7235,7 @@ var UiDashboardLayout = class UiDashboardLayout {
 	}
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiDashboardLayout,
 		deps: [],
@@ -7169,7 +7243,7 @@ var UiDashboardLayout = class UiDashboardLayout {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiDashboardLayout,
 		isStandalone: true,
 		selector: "ui-layout-dashboard",
@@ -7305,6 +7379,7 @@ var UiDashboardLayout = class UiDashboardLayout {
 					"skipLocationChange",
 					"replaceUrl",
 					"browserUrl",
+					"scroll",
 					"routerLink"
 				]
 			},
@@ -7348,7 +7423,7 @@ var UiDashboardLayout = class UiDashboardLayout {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiDashboardLayout,
 	decorators: [{
@@ -7503,7 +7578,7 @@ var UiAplicationAccessCard = class UiAplicationAccessCard {
 	project = input.required(...ngDevMode ? [{ debugName: "project" }] : /* istanbul ignore next */ []);
 	static ɵfac = i0.ɵɵngDeclareFactory({
 		minVersion: "12.0.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		ngImport: i0,
 		type: UiAplicationAccessCard,
 		deps: [],
@@ -7511,7 +7586,7 @@ var UiAplicationAccessCard = class UiAplicationAccessCard {
 	});
 	static ɵcmp = i0.ɵɵngDeclareComponent({
 		minVersion: "17.1.0",
-		version: "22.2.1",
+		version: "22.3.4",
 		type: UiAplicationAccessCard,
 		isStandalone: true,
 		selector: "ui-aplication-access-card",
@@ -7573,6 +7648,7 @@ var UiAplicationAccessCard = class UiAplicationAccessCard {
 					"skipLocationChange",
 					"replaceUrl",
 					"browserUrl",
+					"scroll",
 					"routerLink"
 				]
 			},
@@ -7587,7 +7663,7 @@ var UiAplicationAccessCard = class UiAplicationAccessCard {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.1",
+	version: "22.3.4",
 	ngImport: i0,
 	type: UiAplicationAccessCard,
 	decorators: [{
@@ -7622,6 +7698,715 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-export { Card, UiAlert, UiAplicationAccessCard, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, fileTableEntryKey, formatBytes, isFileEntry };
+var UiDashboardHeader = class UiDashboardHeader {
+	pages = input.required(...ngDevMode ? [{ debugName: "pages" }] : /* istanbul ignore next */ []);
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.3.4",
+		ngImport: i0,
+		type: UiDashboardHeader,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.0.0",
+		version: "22.3.4",
+		type: UiDashboardHeader,
+		isStandalone: true,
+		selector: "ui-dashboard-header",
+		inputs: { pages: {
+			classPropertyName: "pages",
+			publicName: "pages",
+			isSignal: true,
+			isRequired: true,
+			transformFunction: null
+		} },
+		ngImport: i0,
+		template: "<nav class=\"header\">\r\n  @for (item of pages(); track $index) {\r\n    <button type=\"button\" class=\"button\">\r\n      <a [routerLink]=\"item.link\">{{ item.page }}</a>\r\n    </button>\r\n  }\r\n</nav>\r\n",
+		styles: [".header{display:flex;width:100%;max-width:984px;border:1px solid var(--b4);background-color:var(--b0);padding:8px;border-radius:20px;height:44px}.button{width:100%;max-width:210px;border:none;color:var(--c8);font-size:10px;font-weight:500;background-color:transparent;height:28px}.button:hover{background-color:var(--b8);border:1px solid var(--b10);border-radius:15px;color:var(--white)}.button>a{padding:10px;display:flex;border-radius:15px;height:28px;justify-content:center;align-items:center;color:var(--c8);font-size:14px}.button>a:hover{color:var(--white)}\n"],
+		dependencies: [{
+			kind: "directive",
+			type: RouterLink,
+			selector: "[routerLink]",
+			inputs: [
+				"target",
+				"queryParams",
+				"fragment",
+				"queryParamsHandling",
+				"state",
+				"info",
+				"relativeTo",
+				"preserveFragment",
+				"skipLocationChange",
+				"replaceUrl",
+				"browserUrl",
+				"scroll",
+				"routerLink"
+			]
+		}]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.4",
+	ngImport: i0,
+	type: UiDashboardHeader,
+	decorators: [{
+		type: Component,
+		args: [{
+			imports: [RouterLink],
+			selector: "ui-dashboard-header",
+			template: "<nav class=\"header\">\r\n  @for (item of pages(); track $index) {\r\n    <button type=\"button\" class=\"button\">\r\n      <a [routerLink]=\"item.link\">{{ item.page }}</a>\r\n    </button>\r\n  }\r\n</nav>\r\n",
+			styles: [".header{display:flex;width:100%;max-width:984px;border:1px solid var(--b4);background-color:var(--b0);padding:8px;border-radius:20px;height:44px}.button{width:100%;max-width:210px;border:none;color:var(--c8);font-size:10px;font-weight:500;background-color:transparent;height:28px}.button:hover{background-color:var(--b8);border:1px solid var(--b10);border-radius:15px;color:var(--white)}.button>a{padding:10px;display:flex;border-radius:15px;height:28px;justify-content:center;align-items:center;color:var(--c8);font-size:14px}.button>a:hover{color:var(--white)}\n"]
+		}]
+	}],
+	propDecorators: { pages: [{
+		type: i0.Input,
+		args: [{
+			isSignal: true,
+			alias: "pages",
+			required: true
+		}]
+	}] }
+});
+var CodeStep = class CodeStep {
+	document = inject(DOCUMENT);
+	texts = input.required(...ngDevMode ? [{ debugName: "texts" }] : /* istanbul ignore next */ []);
+	loading = input(false, ...ngDevMode ? [{ debugName: "loading" }] : /* istanbul ignore next */ []);
+	invalid = input(false, ...ngDevMode ? [{ debugName: "invalid" }] : /* istanbul ignore next */ []);
+	qrCode = input(null, ...ngDevMode ? [{ debugName: "qrCode" }] : /* istanbul ignore next */ []);
+	recoveryCode = input(null, ...ngDevMode ? [{ debugName: "recoveryCode" }] : /* istanbul ignore next */ []);
+	image = input(null, ...ngDevMode ? [{ debugName: "image" }] : /* istanbul ignore next */ []);
+	codeSubmit = output();
+	back = output();
+	recoveryCodeCopied = output();
+	copyFailed = output();
+	code = signal("", ...ngDevMode ? [{ debugName: "code" }] : /* istanbul ignore next */ []);
+	copyFromSelection(element) {
+		const selection = this.document.getSelection();
+		selection?.selectAllChildren(element);
+		if (!this.document.execCommand?.("copy")) {
+			this.copyFailed.emit();
+			return;
+		}
+		selection?.removeAllRanges();
+		this.recoveryCodeCopied.emit();
+	}
+	submit(event) {
+		event.preventDefault();
+		if (this.code() && !this.loading()) this.codeSubmit.emit(this.code());
+	}
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.3.4",
+		ngImport: i0,
+		type: CodeStep,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.0.0",
+		version: "22.3.4",
+		type: CodeStep,
+		isStandalone: true,
+		selector: "ui-two-factor-code-step",
+		inputs: {
+			texts: {
+				classPropertyName: "texts",
+				publicName: "texts",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			loading: {
+				classPropertyName: "loading",
+				publicName: "loading",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			invalid: {
+				classPropertyName: "invalid",
+				publicName: "invalid",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			qrCode: {
+				classPropertyName: "qrCode",
+				publicName: "qrCode",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			recoveryCode: {
+				classPropertyName: "recoveryCode",
+				publicName: "recoveryCode",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			image: {
+				classPropertyName: "image",
+				publicName: "image",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			}
+		},
+		outputs: {
+			codeSubmit: "codeSubmit",
+			back: "back",
+			recoveryCodeCopied: "recoveryCodeCopied",
+			copyFailed: "copyFailed"
+		},
+		ngImport: i0,
+		template: "<form (submit)=\"submit($event)\">\n  <h2 id=\"ui-two-factor-title\" class=\"title\">{{ texts().codeTitle }}</h2>\n\n  <section class=\"card\">\n    <div class=\"side\">\n      <strong class=\"badge\">{{ texts().scanStep }}</strong>\n      @if (qrCode(); as src) {\n        <img [src]=\"src\" [alt]=\"texts().qrCodeAlt\" />\n      }\n    </div>\n    <div class=\"info\">\n      <h3>{{ texts().scanTitle }}</h3>\n      <p>{{ texts().scanDescription }}</p>\n      @if (recoveryCode(); as recovery) {\n        <span class=\"label\">{{ texts().recoveryCodeLabel }}</span>\n        <div class=\"recovery\">\n          <code #recoveryText>{{ recovery }}</code>\n          <ui-copy-text-button\n            [text]=\"recovery\"\n            [copyLabel]=\"texts().copy\"\n            [copiedLabel]=\"texts().copied\"\n            (copied)=\"recoveryCodeCopied.emit()\"\n            (copyFailed)=\"copyFromSelection(recoveryText)\"\n          />\n        </div>\n      }\n    </div>\n  </section>\n\n  <section class=\"card\">\n    <div class=\"side\">\n      <strong class=\"badge\">{{ texts().verifyStep }}</strong>\n      @if (image(); as src) {\n        <img class=\"illustration\" [src]=\"src\" alt=\"\" />\n      }\n    </div>\n    <div class=\"info\">\n      <h3>{{ texts().verifyTitle }}</h3>\n      <p>{{ texts().verifyDescription }}</p>\n      <span class=\"label\" aria-hidden=\"true\">{{ texts().verifyLabel }}</span>\n      <!-- Backspace always leaves the code incomplete, and (completed) does not report that. -->\n      <ui-otp-input\n        [length]=\"6\"\n        [label]=\"texts().verifyLabel\"\n        [error]=\"invalid()\"\n        (completed)=\"code.set($event)\"\n        (keydown.backspace)=\"code.set('')\"\n      />\n    </div>\n  </section>\n\n  <div class=\"actions\">\n    <button ui-button type=\"button\" variant=\"secondary\" size=\"lg\" (click)=\"back.emit()\">\n      {{ texts().back }}\n    </button>\n    <button ui-button type=\"submit\" variant=\"primary\" size=\"lg\" [disabled]=\"loading() || !code()\">\n      {{ loading() ? texts().sending : texts().send }}\n    </button>\n  </div>\n</form>\n",
+		styles: [".title{margin:0 0 12px;color:var(--ui-two-factor-title-color, var(--c9));font-size:clamp(18px,5cqi,24px);font-weight:500;text-align:center}.description{margin:0 0 24px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px;text-align:center}.actions{display:grid;gap:12px;margin-top:24px}@container (min-width: 520px){.actions{display:flex;justify-content:flex-end}.actions>button{min-width:200px}}\n", ".card{display:grid;gap:16px;margin-top:16px;padding:16px;border:1px solid var(--ui-two-factor-card-border-color, var(--b0));border-radius:20px;background-color:var(--ui-two-factor-card-background, var(--b-white))}.side{display:grid;gap:16px;align-content:start;justify-items:center}.side>img{width:150px;height:150px;object-fit:contain}.side>.illustration{display:none}.badge{justify-self:start;padding:6px 16px;border:1px solid var(--ui-two-factor-badge-border-color, #eee5d0);border-radius:20px;background-color:var(--ui-two-factor-badge-background, #f7f6e5);color:var(--ui-two-factor-badge-color, #6b4b0d);font-size:12px;font-weight:500}.info{min-width:0}.info>h3{margin:0 0 8px;color:var(--ui-two-factor-title-color, var(--c9));font-size:18px}.info>p{margin:0 0 16px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px}.label{display:block;margin-bottom:6px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;font-weight:500}.recovery{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background-color:var(--ui-two-factor-recovery-background, var(--white))}.recovery>code{min-width:0;color:var(--ui-two-factor-text-color, var(--c8));font-size:12px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}ui-otp-input{--ui-otp-gap: 6px;--ui-otp-input-size: clamp(28px, 12cqi, 40px)}@container (min-width: 520px){.card{grid-template-columns:150px 1fr;gap:24px;padding:24px}.side>.illustration{display:block}}\n"],
+		dependencies: [
+			{
+				kind: "component",
+				type: UiButton,
+				selector: "button[ui-button], a[ui-button]",
+				inputs: ["variant", "size"]
+			},
+			{
+				kind: "component",
+				type: UiCopyTextButton,
+				selector: "ui-copy-text-button",
+				inputs: [
+					"text",
+					"resetDelay",
+					"copyLabel",
+					"copiedLabel"
+				],
+				outputs: ["copied", "copyFailed"]
+			},
+			{
+				kind: "component",
+				type: UiOtpInput,
+				selector: "ui-otp-input",
+				inputs: [
+					"length",
+					"error",
+					"disabled",
+					"label",
+					"digitLabel"
+				],
+				outputs: ["completed"]
+			}
+		]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.4",
+	ngImport: i0,
+	type: CodeStep,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ui-two-factor-code-step",
+			imports: [
+				UiButton,
+				UiCopyTextButton,
+				UiOtpInput
+			],
+			template: "<form (submit)=\"submit($event)\">\n  <h2 id=\"ui-two-factor-title\" class=\"title\">{{ texts().codeTitle }}</h2>\n\n  <section class=\"card\">\n    <div class=\"side\">\n      <strong class=\"badge\">{{ texts().scanStep }}</strong>\n      @if (qrCode(); as src) {\n        <img [src]=\"src\" [alt]=\"texts().qrCodeAlt\" />\n      }\n    </div>\n    <div class=\"info\">\n      <h3>{{ texts().scanTitle }}</h3>\n      <p>{{ texts().scanDescription }}</p>\n      @if (recoveryCode(); as recovery) {\n        <span class=\"label\">{{ texts().recoveryCodeLabel }}</span>\n        <div class=\"recovery\">\n          <code #recoveryText>{{ recovery }}</code>\n          <ui-copy-text-button\n            [text]=\"recovery\"\n            [copyLabel]=\"texts().copy\"\n            [copiedLabel]=\"texts().copied\"\n            (copied)=\"recoveryCodeCopied.emit()\"\n            (copyFailed)=\"copyFromSelection(recoveryText)\"\n          />\n        </div>\n      }\n    </div>\n  </section>\n\n  <section class=\"card\">\n    <div class=\"side\">\n      <strong class=\"badge\">{{ texts().verifyStep }}</strong>\n      @if (image(); as src) {\n        <img class=\"illustration\" [src]=\"src\" alt=\"\" />\n      }\n    </div>\n    <div class=\"info\">\n      <h3>{{ texts().verifyTitle }}</h3>\n      <p>{{ texts().verifyDescription }}</p>\n      <span class=\"label\" aria-hidden=\"true\">{{ texts().verifyLabel }}</span>\n      <!-- Backspace always leaves the code incomplete, and (completed) does not report that. -->\n      <ui-otp-input\n        [length]=\"6\"\n        [label]=\"texts().verifyLabel\"\n        [error]=\"invalid()\"\n        (completed)=\"code.set($event)\"\n        (keydown.backspace)=\"code.set('')\"\n      />\n    </div>\n  </section>\n\n  <div class=\"actions\">\n    <button ui-button type=\"button\" variant=\"secondary\" size=\"lg\" (click)=\"back.emit()\">\n      {{ texts().back }}\n    </button>\n    <button ui-button type=\"submit\" variant=\"primary\" size=\"lg\" [disabled]=\"loading() || !code()\">\n      {{ loading() ? texts().sending : texts().send }}\n    </button>\n  </div>\n</form>\n",
+			styles: [".title{margin:0 0 12px;color:var(--ui-two-factor-title-color, var(--c9));font-size:clamp(18px,5cqi,24px);font-weight:500;text-align:center}.description{margin:0 0 24px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px;text-align:center}.actions{display:grid;gap:12px;margin-top:24px}@container (min-width: 520px){.actions{display:flex;justify-content:flex-end}.actions>button{min-width:200px}}\n", ".card{display:grid;gap:16px;margin-top:16px;padding:16px;border:1px solid var(--ui-two-factor-card-border-color, var(--b0));border-radius:20px;background-color:var(--ui-two-factor-card-background, var(--b-white))}.side{display:grid;gap:16px;align-content:start;justify-items:center}.side>img{width:150px;height:150px;object-fit:contain}.side>.illustration{display:none}.badge{justify-self:start;padding:6px 16px;border:1px solid var(--ui-two-factor-badge-border-color, #eee5d0);border-radius:20px;background-color:var(--ui-two-factor-badge-background, #f7f6e5);color:var(--ui-two-factor-badge-color, #6b4b0d);font-size:12px;font-weight:500}.info{min-width:0}.info>h3{margin:0 0 8px;color:var(--ui-two-factor-title-color, var(--c9));font-size:18px}.info>p{margin:0 0 16px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px}.label{display:block;margin-bottom:6px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;font-weight:500}.recovery{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background-color:var(--ui-two-factor-recovery-background, var(--white))}.recovery>code{min-width:0;color:var(--ui-two-factor-text-color, var(--c8));font-size:12px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}ui-otp-input{--ui-otp-gap: 6px;--ui-otp-input-size: clamp(28px, 12cqi, 40px)}@container (min-width: 520px){.card{grid-template-columns:150px 1fr;gap:24px;padding:24px}.side>.illustration{display:block}}\n"]
+		}]
+	}],
+	propDecorators: {
+		texts: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "texts",
+				required: true
+			}]
+		}],
+		loading: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "loading",
+				required: false
+			}]
+		}],
+		invalid: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "invalid",
+				required: false
+			}]
+		}],
+		qrCode: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "qrCode",
+				required: false
+			}]
+		}],
+		recoveryCode: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "recoveryCode",
+				required: false
+			}]
+		}],
+		image: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "image",
+				required: false
+			}]
+		}],
+		codeSubmit: [{
+			type: i0.Output,
+			args: ["codeSubmit"]
+		}],
+		back: [{
+			type: i0.Output,
+			args: ["back"]
+		}],
+		recoveryCodeCopied: [{
+			type: i0.Output,
+			args: ["recoveryCodeCopied"]
+		}],
+		copyFailed: [{
+			type: i0.Output,
+			args: ["copyFailed"]
+		}]
+	}
+});
+var PasswordStep = class PasswordStep {
+	texts = input.required(...ngDevMode ? [{ debugName: "texts" }] : /* istanbul ignore next */ []);
+	loading = input(false, ...ngDevMode ? [{ debugName: "loading" }] : /* istanbul ignore next */ []);
+	passwordSubmit = output();
+	model = signal({ password: "" }, ...ngDevMode ? [{ debugName: "model" }] : /* istanbul ignore next */ []);
+	form = form(this.model, (path) => required(path.password, { message: () => this.texts().passwordRequired }), { submission: { action: async (field) => {
+		if (!this.loading()) this.passwordSubmit.emit(field().value().password);
+	} } });
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.3.4",
+		ngImport: i0,
+		type: PasswordStep,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.1.0",
+		version: "22.3.4",
+		type: PasswordStep,
+		isStandalone: true,
+		selector: "ui-two-factor-password-step",
+		inputs: {
+			texts: {
+				classPropertyName: "texts",
+				publicName: "texts",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			loading: {
+				classPropertyName: "loading",
+				publicName: "loading",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			}
+		},
+		outputs: { passwordSubmit: "passwordSubmit" },
+		ngImport: i0,
+		template: "<form [formRoot]=\"form\">\n  <h2 id=\"ui-two-factor-title\" class=\"title\">{{ texts().passwordTitle }}</h2>\n  <p class=\"description\">{{ texts().passwordDescription }}</p>\n  <ui-input-password\n    id=\"ui-two-factor-password\"\n    autocomplete=\"current-password\"\n    [label]=\"texts().passwordLabel\"\n    [placeholder]=\"texts().passwordPlaceholder\"\n    [formField]=\"form.password\"\n  />\n  <div class=\"actions\">\n    <button ui-button type=\"submit\" variant=\"primary\" size=\"lg\" [disabled]=\"loading()\">\n      {{ loading() ? texts().validating : texts().next }}\n    </button>\n  </div>\n</form>\n",
+		styles: [".title{margin:0 0 12px;color:var(--ui-two-factor-title-color, var(--c9));font-size:clamp(18px,5cqi,24px);font-weight:500;text-align:center}.description{margin:0 0 24px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px;text-align:center}.actions{display:grid;gap:12px;margin-top:24px}@container (min-width: 520px){.actions{display:flex;justify-content:flex-end}.actions>button{min-width:200px}}\n"],
+		dependencies: [
+			{
+				kind: "directive",
+				type: FormRoot,
+				selector: "form[formRoot]",
+				inputs: ["formRoot"]
+			},
+			{
+				kind: "directive",
+				type: FormField,
+				selector: "[formField]",
+				inputs: ["formField"],
+				exportAs: ["formField"]
+			},
+			{
+				kind: "component",
+				type: UiInputPassword,
+				selector: "ui-input-password",
+				inputs: [
+					"value",
+					"touched",
+					"disabled",
+					"readonly",
+					"invalid",
+					"required",
+					"minLength",
+					"maxLength",
+					"errors",
+					"name",
+					"label",
+					"id",
+					"hint",
+					"placeholder",
+					"autocomplete",
+					"showPasswordLabel",
+					"hidePasswordLabel"
+				],
+				outputs: ["valueChange", "touch"]
+			},
+			{
+				kind: "component",
+				type: UiButton,
+				selector: "button[ui-button], a[ui-button]",
+				inputs: ["variant", "size"]
+			}
+		]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.4",
+	ngImport: i0,
+	type: PasswordStep,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ui-two-factor-password-step",
+			imports: [
+				FormRoot,
+				FormField,
+				UiInputPassword,
+				UiButton
+			],
+			template: "<form [formRoot]=\"form\">\n  <h2 id=\"ui-two-factor-title\" class=\"title\">{{ texts().passwordTitle }}</h2>\n  <p class=\"description\">{{ texts().passwordDescription }}</p>\n  <ui-input-password\n    id=\"ui-two-factor-password\"\n    autocomplete=\"current-password\"\n    [label]=\"texts().passwordLabel\"\n    [placeholder]=\"texts().passwordPlaceholder\"\n    [formField]=\"form.password\"\n  />\n  <div class=\"actions\">\n    <button ui-button type=\"submit\" variant=\"primary\" size=\"lg\" [disabled]=\"loading()\">\n      {{ loading() ? texts().validating : texts().next }}\n    </button>\n  </div>\n</form>\n",
+			styles: [".title{margin:0 0 12px;color:var(--ui-two-factor-title-color, var(--c9));font-size:clamp(18px,5cqi,24px);font-weight:500;text-align:center}.description{margin:0 0 24px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px;text-align:center}.actions{display:grid;gap:12px;margin-top:24px}@container (min-width: 520px){.actions{display:flex;justify-content:flex-end}.actions>button{min-width:200px}}\n"]
+		}]
+	}],
+	propDecorators: {
+		texts: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "texts",
+				required: true
+			}]
+		}],
+		loading: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "loading",
+				required: false
+			}]
+		}],
+		passwordSubmit: [{
+			type: i0.Output,
+			args: ["passwordSubmit"]
+		}]
+	}
+});
+const UI_TWO_FACTOR_SETUP_TEXTS = {
+	passwordTitle: "Ativação da autenticação de dois fatores",
+	passwordDescription: "Para ativar a autenticação de dois fatores, confirme a sua senha.",
+	passwordLabel: "Senha",
+	passwordPlaceholder: "Digite sua senha",
+	passwordRequired: "Valor obrigatório",
+	next: "Próximo",
+	validating: "Validando...",
+	codeTitle: "Configurar aplicativo autenticador",
+	scanStep: "Etapa 1",
+	scanTitle: "Escaneie o QR Code",
+	scanDescription: "Escaneie o QR Code com o seu aplicativo autenticador para gerar o código 2FA.",
+	qrCodeAlt: "QR Code para configurar o aplicativo autenticador",
+	recoveryCodeLabel: "Código de recuperação",
+	copy: "Copiar código",
+	copied: "Copiado!",
+	verifyStep: "Etapa 2",
+	verifyTitle: "Verificação do código",
+	verifyDescription: "Digite abaixo o código de 6 dígitos gerado pelo seu aplicativo autenticador.",
+	verifyLabel: "Código de verificação",
+	back: "Voltar",
+	send: "Enviar",
+	sending: "Enviando...",
+	successTitle: "Autenticação ativada",
+	successDescription: "Sua autenticação em 2 fatores foi ativada com sucesso. Agora você pode usar o código gerado pelo aplicativo autenticador para acessar sua conta com segurança.",
+	finish: "Finalizar"
+};
+var UiTwoFactorSetup = class UiTwoFactorSetup {
+	step = input.required(...ngDevMode ? [{ debugName: "step" }] : /* istanbul ignore next */ []);
+	qrCode = input(null, ...ngDevMode ? [{ debugName: "qrCode" }] : /* istanbul ignore next */ []);
+	recoveryCode = input(null, ...ngDevMode ? [{ debugName: "recoveryCode" }] : /* istanbul ignore next */ []);
+	loading = input(false, ...ngDevMode ? [{ debugName: "loading" }] : /* istanbul ignore next */ []);
+	codeInvalid = input(false, ...ngDevMode ? [{ debugName: "codeInvalid" }] : /* istanbul ignore next */ []);
+	codeImage = input(null, ...ngDevMode ? [{ debugName: "codeImage" }] : /* istanbul ignore next */ []);
+	successImage = input(null, ...ngDevMode ? [{ debugName: "successImage" }] : /* istanbul ignore next */ []);
+	texts = input({}, ...ngDevMode ? [{ debugName: "texts" }] : /* istanbul ignore next */ []);
+	passwordSubmit = output();
+	codeSubmit = output();
+	back = output();
+	recoveryCodeCopied = output();
+	copyFailed = output();
+	close = output();
+	steps = [
+		1,
+		2,
+		3
+	];
+	allTexts = computed(() => ({
+		...UI_TWO_FACTOR_SETUP_TEXTS,
+		...this.texts()
+	}), ...ngDevMode ? [{ debugName: "allTexts" }] : /* istanbul ignore next */ []);
+	static ɵfac = i0.ɵɵngDeclareFactory({
+		minVersion: "12.0.0",
+		version: "22.3.4",
+		ngImport: i0,
+		type: UiTwoFactorSetup,
+		deps: [],
+		target: i0.ɵɵFactoryTarget.Component
+	});
+	static ɵcmp = i0.ɵɵngDeclareComponent({
+		minVersion: "17.0.0",
+		version: "22.3.4",
+		type: UiTwoFactorSetup,
+		isStandalone: true,
+		selector: "ui-two-factor-setup",
+		inputs: {
+			step: {
+				classPropertyName: "step",
+				publicName: "step",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			},
+			qrCode: {
+				classPropertyName: "qrCode",
+				publicName: "qrCode",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			recoveryCode: {
+				classPropertyName: "recoveryCode",
+				publicName: "recoveryCode",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			loading: {
+				classPropertyName: "loading",
+				publicName: "loading",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			codeInvalid: {
+				classPropertyName: "codeInvalid",
+				publicName: "codeInvalid",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			codeImage: {
+				classPropertyName: "codeImage",
+				publicName: "codeImage",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			successImage: {
+				classPropertyName: "successImage",
+				publicName: "successImage",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			},
+			texts: {
+				classPropertyName: "texts",
+				publicName: "texts",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			}
+		},
+		outputs: {
+			passwordSubmit: "passwordSubmit",
+			codeSubmit: "codeSubmit",
+			back: "back",
+			recoveryCodeCopied: "recoveryCodeCopied",
+			copyFailed: "copyFailed",
+			close: "close"
+		},
+		ngImport: i0,
+		template: "<ui-modal labelledBy=\"ui-two-factor-title\" [closeOnBackdrop]=\"false\" (close)=\"close.emit()\">\n  <ol class=\"steps\">\n    @for (item of steps; track item) {\n      <li\n        [class.active]=\"item === step()\"\n        [class.completed]=\"item < step()\"\n        [attr.aria-current]=\"item === step() ? 'step' : null\"\n      >\n        {{ item }}\n      </li>\n    }\n  </ol>\n  <div class=\"content\">\n    @switch (step()) {\n      @case (1) {\n        <ui-two-factor-password-step\n          [texts]=\"allTexts()\"\n          [loading]=\"loading()\"\n          (passwordSubmit)=\"passwordSubmit.emit($event)\"\n        />\n      }\n      @case (2) {\n        <ui-two-factor-code-step\n          [texts]=\"allTexts()\"\n          [loading]=\"loading()\"\n          [invalid]=\"codeInvalid()\"\n          [qrCode]=\"qrCode()\"\n          [recoveryCode]=\"recoveryCode()\"\n          [image]=\"codeImage()\"\n          (codeSubmit)=\"codeSubmit.emit($event)\"\n          (back)=\"back.emit()\"\n          (recoveryCodeCopied)=\"recoveryCodeCopied.emit()\"\n          (copyFailed)=\"copyFailed.emit()\"\n        />\n      }\n      @case (3) {\n        <h2 id=\"ui-two-factor-title\" class=\"title\">{{ allTexts().successTitle }}</h2>\n        <p class=\"description\">{{ allTexts().successDescription }}</p>\n        @if (successImage(); as image) {\n          <img class=\"success-image\" [src]=\"image\" alt=\"\" />\n        }\n        <div class=\"actions\">\n          <button ui-button type=\"button\" variant=\"primary\" size=\"lg\" (click)=\"close.emit()\">\n            {{ allTexts().finish }}\n          </button>\n        </div>\n      }\n    }\n  </div>\n</ui-modal>\n",
+		styles: [".title{margin:0 0 12px;color:var(--ui-two-factor-title-color, var(--c9));font-size:clamp(18px,5cqi,24px);font-weight:500;text-align:center}.description{margin:0 0 24px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px;text-align:center}.actions{display:grid;gap:12px;margin-top:24px}@container (min-width: 520px){.actions{display:flex;justify-content:flex-end}.actions>button{min-width:200px}}\n", "ui-modal{--ui-modal-width: 100%;--ui-modal-max-height: 90vh;--ui-modal-padding: clamp(16px, 5vw, 30px)}.content{container-type:inline-size}.steps{display:flex;justify-content:center;gap:8px;margin:0 0 20px;padding:0;list-style:none}.steps>li{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--ui-two-factor-step-border-color, var(--b0));border-radius:50%;background-color:var(--ui-two-factor-step-background, var(--b-white));color:var(--ui-two-factor-step-color, var(--c8));font-size:12px;font-weight:500}.steps>li.active{background-color:var(--ui-two-factor-step-active-background, var(--b8));color:var(--ui-two-factor-step-active-color, var(--white))}.steps>li.completed{background-color:var(--ui-two-factor-step-completed-background, #12a454);color:var(--ui-two-factor-step-active-color, var(--white))}.success-image{display:block;width:150px;height:150px;margin:0 auto;object-fit:contain}\n"],
+		dependencies: [
+			{
+				kind: "component",
+				type: UiModal,
+				selector: "ui-modal",
+				inputs: [
+					"label",
+					"labelledBy",
+					"closeLabel",
+					"closeOnBackdrop"
+				],
+				outputs: ["close"]
+			},
+			{
+				kind: "component",
+				type: UiButton,
+				selector: "button[ui-button], a[ui-button]",
+				inputs: ["variant", "size"]
+			},
+			{
+				kind: "component",
+				type: PasswordStep,
+				selector: "ui-two-factor-password-step",
+				inputs: ["texts", "loading"],
+				outputs: ["passwordSubmit"]
+			},
+			{
+				kind: "component",
+				type: CodeStep,
+				selector: "ui-two-factor-code-step",
+				inputs: [
+					"texts",
+					"loading",
+					"invalid",
+					"qrCode",
+					"recoveryCode",
+					"image"
+				],
+				outputs: [
+					"codeSubmit",
+					"back",
+					"recoveryCodeCopied",
+					"copyFailed"
+				]
+			}
+		]
+	});
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.4",
+	ngImport: i0,
+	type: UiTwoFactorSetup,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ui-two-factor-setup",
+			imports: [
+				UiModal,
+				UiButton,
+				PasswordStep,
+				CodeStep
+			],
+			template: "<ui-modal labelledBy=\"ui-two-factor-title\" [closeOnBackdrop]=\"false\" (close)=\"close.emit()\">\n  <ol class=\"steps\">\n    @for (item of steps; track item) {\n      <li\n        [class.active]=\"item === step()\"\n        [class.completed]=\"item < step()\"\n        [attr.aria-current]=\"item === step() ? 'step' : null\"\n      >\n        {{ item }}\n      </li>\n    }\n  </ol>\n  <div class=\"content\">\n    @switch (step()) {\n      @case (1) {\n        <ui-two-factor-password-step\n          [texts]=\"allTexts()\"\n          [loading]=\"loading()\"\n          (passwordSubmit)=\"passwordSubmit.emit($event)\"\n        />\n      }\n      @case (2) {\n        <ui-two-factor-code-step\n          [texts]=\"allTexts()\"\n          [loading]=\"loading()\"\n          [invalid]=\"codeInvalid()\"\n          [qrCode]=\"qrCode()\"\n          [recoveryCode]=\"recoveryCode()\"\n          [image]=\"codeImage()\"\n          (codeSubmit)=\"codeSubmit.emit($event)\"\n          (back)=\"back.emit()\"\n          (recoveryCodeCopied)=\"recoveryCodeCopied.emit()\"\n          (copyFailed)=\"copyFailed.emit()\"\n        />\n      }\n      @case (3) {\n        <h2 id=\"ui-two-factor-title\" class=\"title\">{{ allTexts().successTitle }}</h2>\n        <p class=\"description\">{{ allTexts().successDescription }}</p>\n        @if (successImage(); as image) {\n          <img class=\"success-image\" [src]=\"image\" alt=\"\" />\n        }\n        <div class=\"actions\">\n          <button ui-button type=\"button\" variant=\"primary\" size=\"lg\" (click)=\"close.emit()\">\n            {{ allTexts().finish }}\n          </button>\n        </div>\n      }\n    }\n  </div>\n</ui-modal>\n",
+			styles: [".title{margin:0 0 12px;color:var(--ui-two-factor-title-color, var(--c9));font-size:clamp(18px,5cqi,24px);font-weight:500;text-align:center}.description{margin:0 0 24px;color:var(--ui-two-factor-text-color, var(--c8));font-size:14px;line-height:20px;text-align:center}.actions{display:grid;gap:12px;margin-top:24px}@container (min-width: 520px){.actions{display:flex;justify-content:flex-end}.actions>button{min-width:200px}}\n", "ui-modal{--ui-modal-width: 100%;--ui-modal-max-height: 90vh;--ui-modal-padding: clamp(16px, 5vw, 30px)}.content{container-type:inline-size}.steps{display:flex;justify-content:center;gap:8px;margin:0 0 20px;padding:0;list-style:none}.steps>li{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--ui-two-factor-step-border-color, var(--b0));border-radius:50%;background-color:var(--ui-two-factor-step-background, var(--b-white));color:var(--ui-two-factor-step-color, var(--c8));font-size:12px;font-weight:500}.steps>li.active{background-color:var(--ui-two-factor-step-active-background, var(--b8));color:var(--ui-two-factor-step-active-color, var(--white))}.steps>li.completed{background-color:var(--ui-two-factor-step-completed-background, #12a454);color:var(--ui-two-factor-step-active-color, var(--white))}.success-image{display:block;width:150px;height:150px;margin:0 auto;object-fit:contain}\n"]
+		}]
+	}],
+	propDecorators: {
+		step: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "step",
+				required: true
+			}]
+		}],
+		qrCode: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "qrCode",
+				required: false
+			}]
+		}],
+		recoveryCode: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "recoveryCode",
+				required: false
+			}]
+		}],
+		loading: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "loading",
+				required: false
+			}]
+		}],
+		codeInvalid: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "codeInvalid",
+				required: false
+			}]
+		}],
+		codeImage: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "codeImage",
+				required: false
+			}]
+		}],
+		successImage: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "successImage",
+				required: false
+			}]
+		}],
+		texts: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "texts",
+				required: false
+			}]
+		}],
+		passwordSubmit: [{
+			type: i0.Output,
+			args: ["passwordSubmit"]
+		}],
+		codeSubmit: [{
+			type: i0.Output,
+			args: ["codeSubmit"]
+		}],
+		back: [{
+			type: i0.Output,
+			args: ["back"]
+		}],
+		recoveryCodeCopied: [{
+			type: i0.Output,
+			args: ["recoveryCodeCopied"]
+		}],
+		copyFailed: [{
+			type: i0.Output,
+			args: ["copyFailed"]
+		}],
+		close: [{
+			type: i0.Output,
+			args: ["close"]
+		}]
+	}
+});
+export { Card, UiAlert, UiAplicationAccessCard, UiAuthLayout, UiAutocomplete, UiBanner, UiBreadcrumb, UiBreadcrumbTable, UiButton, UiCheckbox, UiColumnGraph, UiCopyTextButton, UiDashboardHeader, UiDashboardLayout, UiDateRangePicker, UiField, UiFieldset, UiFileTable, UiInput, UiInputDate, UiInputFile, UiInputNumber, UiInputPassword, UiInputSearch, UiMenu, UiModal, UiNoContent, UiOtpInput, UiPagination, UiPieChart, UiPopup, UiSelect, UiSkeleton, UiTable, UiTableCell, UiTableDetail, UiThemeToggle, UiTwoFactorSetup, fileTableEntryKey, formatBytes, isFileEntry };
 
 //# sourceMappingURL=reusable-union-kit.mjs.map

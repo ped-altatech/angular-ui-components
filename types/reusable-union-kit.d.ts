@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import { FormCheckboxControl, FormValueControl, ValidationError } from "@angular/forms/signals";
 import * as i0 from "@angular/core";
 import { ElementRef, TemplateRef } from "@angular/core";
@@ -36,7 +39,7 @@ export declare class UiAutocomplete implements FormValueControl<string | null> {
   readonly hasInvalidValue: import("@angular/core").WritableSignal<boolean>;
   protected readonly listboxId: import("@angular/core").Signal<string>;
   protected readonly showPanel: import("@angular/core").Signal<boolean>;
-  protected readonly panelState: import("@angular/core").Signal<"error" | "loading" | "empty" | "options">;
+  protected readonly panelState: import("@angular/core").Signal<"loading" | "error" | "empty" | "options">;
   protected readonly showErrors: import("@angular/core").Signal<boolean>;
   protected readonly displayedErrors: import("@angular/core").Signal<readonly ValidationError[]>;
   protected readonly describedBy: import("@angular/core").Signal<string | null>;
@@ -1657,6 +1660,28 @@ export declare class UiSkeleton {
     };
   }, {}, never, never, true, never>;
 }
+export declare class UiNoContent {
+  readonly text: import("@angular/core").InputSignal<string>;
+  readonly img: import("@angular/core").InputSignal<{
+    src: string;
+    alt: string;
+    height: string;
+    width: string;
+  }>;
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiNoContent, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiNoContent, "ui-no-content", never, {
+    "text": {
+      "alias": "text";
+      "required": true;
+      "isSignal": true;
+    };
+    "img": {
+      "alias": "img";
+      "required": true;
+      "isSignal": true;
+    };
+  }, {}, never, never, true, never>;
+}
 export declare class UiBanner {
   readonly heading: import("@angular/core").InputSignal<string>;
   readonly subtitle: import("@angular/core").InputSignal<string>;
@@ -1789,7 +1814,7 @@ export declare class UiFileTable {
   private readonly visibleSelectedCount;
   protected readonly allSelected: import("@angular/core").Signal<boolean>;
   protected readonly someSelected: import("@angular/core").Signal<boolean>;
-  protected readonly tableState: import("@angular/core").Signal<"error" | "loading" | "empty" | "invalid" | "content">;
+  protected readonly tableState: import("@angular/core").Signal<"loading" | "error" | "empty" | "invalid" | "content">;
   /** Quantidade de colunas, para o `colspan` das linhas de estado. */
   protected readonly columnCount: import("@angular/core").Signal<4 | 5>;
   protected isSelected(entry: FileTableEntry): boolean;
@@ -2040,7 +2065,7 @@ export declare class UiTable<T> {
   private readonly tableId;
   protected readonly cellTemplateMap: import("@angular/core").Signal<Map<string, TemplateRef<UiTableCellContext<any>>>>;
   /** O cabeçalho é sempre exibido; só o corpo muda conforme o estado. */
-  protected readonly bodyState: import("@angular/core").Signal<"error" | "loading" | "empty" | "content">;
+  protected readonly bodyState: import("@angular/core").Signal<"loading" | "error" | "empty" | "content">;
   protected readonly colspan: import("@angular/core").Signal<number>;
   /** Itens do menu por linha, calculados uma vez por mudança de `rows`/`actions`. */
   protected readonly menuItems: import("@angular/core").Signal<Map<T, UiMenuItem[]>>;
@@ -2184,7 +2209,7 @@ export declare class Card {
     };
   }, {
     "actionSelected": "actionSelected";
-  }, never, ["*"], true, never>;
+  }, never, ["*", "*"], true, never>;
 }
 export interface UiAuthLayoutImage {
   src: string;
@@ -2248,7 +2273,7 @@ export declare class UiDashboardLayout {
   /** Gaveta do menu no celular. */
   readonly mobileOpen: import("@angular/core").WritableSignal<boolean>;
   protected readonly sidebarId: string;
-  protected readonly userState: import("@angular/core").Signal<"error" | "loading" | "content" | "none">;
+  protected readonly userState: import("@angular/core").Signal<"loading" | "error" | "content" | "none">;
   protected readonly initials: import("@angular/core").Signal<string>;
   toggle(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<UiDashboardLayout, never>;
@@ -2371,3 +2396,151 @@ export declare class UiAplicationAccessCard {
     };
   }, {}, never, never, true, never>;
 }
+export interface UiPagesProps {
+  page: string;
+  link: string;
+}
+export declare class UiDashboardHeader {
+  readonly pages: import("@angular/core").InputSignal<UiPagesProps[]>;
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiDashboardHeader, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiDashboardHeader, "ui-dashboard-header", never, {
+    "pages": {
+      "alias": "pages";
+      "required": true;
+      "isSignal": true;
+    };
+  }, {}, never, never, true, never>;
+}
+type UiTwoFactorStep = 1 | 2 | 3;
+interface UiTwoFactorSetupTexts {
+  passwordTitle: string;
+  passwordDescription: string;
+  passwordLabel: string;
+  passwordPlaceholder: string;
+  passwordRequired: string;
+  next: string;
+  validating: string;
+  codeTitle: string;
+  scanStep: string;
+  scanTitle: string;
+  scanDescription: string;
+  qrCodeAlt: string;
+  recoveryCodeLabel: string;
+  copy: string;
+  copied: string;
+  verifyStep: string;
+  verifyTitle: string;
+  verifyDescription: string;
+  verifyLabel: string;
+  back: string;
+  send: string;
+  sending: string;
+  successTitle: string;
+  successDescription: string;
+  finish: string;
+}
+/**
+ * Modal de ativação da autenticação de dois fatores.
+ * Só cuida do visual: quem usa controla a etapa e chama a API ao receber os eventos.
+ */
+export declare class UiTwoFactorSetup {
+  readonly step: import("@angular/core").InputSignal<UiTwoFactorStep>;
+  /** Endereço da imagem do QR Code (URL ou `data:image/png;base64,...`). */
+  readonly qrCode: import("@angular/core").InputSignal<string | null>;
+  readonly recoveryCode: import("@angular/core").InputSignal<string | null>;
+  /** Bloqueia os botões de envio enquanto a API responde. */
+  readonly loading: import("@angular/core").InputSignal<boolean>;
+  /** Destaca o código como inválido. */
+  readonly codeInvalid: import("@angular/core").InputSignal<boolean>;
+  /** Imagens opcionais da verificação do código e da conclusão. */
+  readonly codeImage: import("@angular/core").InputSignal<string | null>;
+  readonly successImage: import("@angular/core").InputSignal<string | null>;
+  /** Substitui apenas os textos informados. */
+  readonly texts: import("@angular/core").InputSignal<Partial<UiTwoFactorSetupTexts>>;
+  readonly passwordSubmit: import("@angular/core").OutputEmitterRef<string>;
+  readonly codeSubmit: import("@angular/core").OutputEmitterRef<string>;
+  readonly back: import("@angular/core").OutputEmitterRef<void>;
+  readonly recoveryCodeCopied: import("@angular/core").OutputEmitterRef<void>;
+  readonly copyFailed: import("@angular/core").OutputEmitterRef<void>;
+  /** Emitido pelo botão fechar e pelo "Finalizar". */
+  readonly close: import("@angular/core").OutputEmitterRef<void>;
+  protected readonly steps: readonly UiTwoFactorStep[];
+  protected readonly allTexts: import("@angular/core").Signal<{
+    passwordTitle: string;
+    passwordDescription: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    passwordRequired: string;
+    next: string;
+    validating: string;
+    codeTitle: string;
+    scanStep: string;
+    scanTitle: string;
+    scanDescription: string;
+    qrCodeAlt: string;
+    recoveryCodeLabel: string;
+    copy: string;
+    copied: string;
+    verifyStep: string;
+    verifyTitle: string;
+    verifyDescription: string;
+    verifyLabel: string;
+    back: string;
+    send: string;
+    sending: string;
+    successTitle: string;
+    successDescription: string;
+    finish: string;
+  }>;
+  static ɵfac: i0.ɵɵFactoryDeclaration<UiTwoFactorSetup, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<UiTwoFactorSetup, "ui-two-factor-setup", never, {
+    "step": {
+      "alias": "step";
+      "required": true;
+      "isSignal": true;
+    };
+    "qrCode": {
+      "alias": "qrCode";
+      "required": false;
+      "isSignal": true;
+    };
+    "recoveryCode": {
+      "alias": "recoveryCode";
+      "required": false;
+      "isSignal": true;
+    };
+    "loading": {
+      "alias": "loading";
+      "required": false;
+      "isSignal": true;
+    };
+    "codeInvalid": {
+      "alias": "codeInvalid";
+      "required": false;
+      "isSignal": true;
+    };
+    "codeImage": {
+      "alias": "codeImage";
+      "required": false;
+      "isSignal": true;
+    };
+    "successImage": {
+      "alias": "successImage";
+      "required": false;
+      "isSignal": true;
+    };
+    "texts": {
+      "alias": "texts";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {
+    "passwordSubmit": "passwordSubmit";
+    "codeSubmit": "codeSubmit";
+    "back": "back";
+    "recoveryCodeCopied": "recoveryCodeCopied";
+    "copyFailed": "copyFailed";
+    "close": "close";
+  }, never, never, true, never>;
+}
+export {};
