@@ -1,0 +1,50 @@
+ui-modal {
+  // The content is a size container, so the modal needs a width of its own.
+  --ui-modal-width: 100%;
+  --ui-modal-max-height: 90vh;
+  --ui-modal-padding: clamp(16px, 5vw, 30px);
+}
+
+.content {
+  container-type: inline-size;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--ui-two-factor-step-border-color, var(--b0));
+    border-radius: 50%;
+    background-color: var(--ui-two-factor-step-background, var(--b-white));
+    color: var(--ui-two-factor-step-color, var(--c8));
+    font-size: 12px;
+    font-weight: 500;
+
+    &.active {
+      background-color: var(--ui-two-factor-step-active-background, var(--b8));
+      color: var(--ui-two-factor-step-active-color, var(--white));
+    }
+
+    &.completed {
+      background-color: var(--ui-two-factor-step-completed-background, #12a454);
+      color: var(--ui-two-factor-step-active-color, var(--white));
+    }
+  }
+}
+
+.success-image {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  object-fit: contain;
+}

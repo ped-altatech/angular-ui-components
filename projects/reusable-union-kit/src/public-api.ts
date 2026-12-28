@@ -34,6 +34,7 @@ export * from './lib/components/alert/alert';
 export * from './lib/components/modal/modal';
 export * from './lib/components/popup/popup';
 export * from './lib/components/skeleton/skeleton';
+export * from './lib/components/no-content/no-content';
 
 // Exibição de dados
 export * from './lib/components/banner/banner';
@@ -52,3 +53,7 @@ export * from './lib/utils/conversion';
 
 // Dashboard
 export * from './lib/components/aplication-access-card/aplication-access-card';
+export * from './lib/components/dashboard-header/dashboard-header';
+
+// Autentication
+export * from './lib/components/two-factor-setup/two-factor-setup';

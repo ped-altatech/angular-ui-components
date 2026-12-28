@@ -1,0 +1,99 @@
+.card {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--ui-two-factor-card-border-color, var(--b0));
+  border-radius: 20px;
+  background-color: var(--ui-two-factor-card-background, var(--b-white));
+}
+
+.side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: center;
+
+  & > img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+  }
+
+  // Decorative, so it gives way to the code on narrow modals.
+  & > .illustration {
+    display: none;
+  }
+}
+
+.badge {
+  justify-self: start;
+  padding: 6px 16px;
+  border: 1px solid var(--ui-two-factor-badge-border-color, #eee5d0);
+  border-radius: 20px;
+  background-color: var(--ui-two-factor-badge-background, #f7f6e5);
+  color: var(--ui-two-factor-badge-color, #6b4b0d);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.info {
+  min-width: 0;
+
+  & > h3 {
+    margin: 0 0 8px;
+    color: var(--ui-two-factor-title-color, var(--c9));
+    font-size: 18px;
+  }
+
+  & > p {
+    margin: 0 0 16px;
+    color: var(--ui-two-factor-text-color, var(--c8));
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ui-two-factor-text-color, var(--c8));
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.recovery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background-color: var(--ui-two-factor-recovery-background, var(--white));
+
+  & > code {
+    min-width: 0;
+    color: var(--ui-two-factor-text-color, var(--c8));
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+}
+
+ui-otp-input {
+  // Keeps the six digits on one line.
+  --ui-otp-gap: 6px;
+  --ui-otp-input-size: clamp(28px, 12cqi, 40px);
+}
+
+@container (min-width: 520px) {
+  .card {
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .side > .illustration {
+    display: block;
+  }
+}

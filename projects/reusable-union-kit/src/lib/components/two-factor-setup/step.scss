@@ -1,0 +1,33 @@
+// Shared by every step.
+.title {
+  margin: 0 0 12px;
+  color: var(--ui-two-factor-title-color, var(--c9));
+  font-size: clamp(18px, 5cqi, 24px);
+  font-weight: 500;
+  text-align: center;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: var(--ui-two-factor-text-color, var(--c8));
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@container (min-width: 520px) {
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+
+    & > button {
+      min-width: 200px;
+    }
+  }
+}

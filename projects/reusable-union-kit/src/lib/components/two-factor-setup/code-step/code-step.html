@@ -1,0 +1,60 @@
+<form (submit)="submit($event)">
+  <h2 id="ui-two-factor-title" class="title">{{ texts().codeTitle }}</h2>
+
+  <section class="card">
+    <div class="side">
+      <strong class="badge">{{ texts().scanStep }}</strong>
+      @if (qrCode(); as src) {
+        <img [src]="src" [alt]="texts().qrCodeAlt" />
+      }
+    </div>
+    <div class="info">
+      <h3>{{ texts().scanTitle }}</h3>
+      <p>{{ texts().scanDescription }}</p>
+      @if (recoveryCode(); as recovery) {
+        <span class="label">{{ texts().recoveryCodeLabel }}</span>
+        <div class="recovery">
+          <code #recoveryText>{{ recovery }}</code>
+          <ui-copy-text-button
+            [text]="recovery"
+            [copyLabel]="texts().copy"
+            [copiedLabel]="texts().copied"
+            (copied)="recoveryCodeCopied.emit()"
+            (copyFailed)="copyFromSelection(recoveryText)"
+          />
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="side">
+      <strong class="badge">{{ texts().verifyStep }}</strong>
+      @if (image(); as src) {
+        <img class="illustration" [src]="src" alt="" />
+      }
+    </div>
+    <div class="info">
+      <h3>{{ texts().verifyTitle }}</h3>
+      <p>{{ texts().verifyDescription }}</p>
+      <span class="label" aria-hidden="true">{{ texts().verifyLabel }}</span>
+      <!-- Backspace always leaves the code incomplete, and (completed) does not report that. -->
+      <ui-otp-input
+        [length]="6"
+        [label]="texts().verifyLabel"
+        [error]="invalid()"
+        (completed)="code.set($event)"
+        (keydown.backspace)="code.set('')"
+      />
+    </div>
+  </section>
+
+  <div class="actions">
+    <button ui-button type="button" variant="secondary" size="lg" (click)="back.emit()">
+      {{ texts().back }}
+    </button>
+    <button ui-button type="submit" variant="primary" size="lg" [disabled]="loading() || !code()">
+      {{ loading() ? texts().sending : texts().send }}
+    </button>
+  </div>
+</form>

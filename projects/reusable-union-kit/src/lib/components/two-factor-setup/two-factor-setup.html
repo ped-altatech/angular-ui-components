@@ -1,0 +1,50 @@
+<ui-modal labelledBy="ui-two-factor-title" [closeOnBackdrop]="false" (close)="close.emit()">
+  <ol class="steps">
+    @for (item of steps; track item) {
+      <li
+        [class.active]="item === step()"
+        [class.completed]="item < step()"
+        [attr.aria-current]="item === step() ? 'step' : null"
+      >
+        {{ item }}
+      </li>
+    }
+  </ol>
+  <div class="content">
+    @switch (step()) {
+      @case (1) {
+        <ui-two-factor-password-step
+          [texts]="allTexts()"
+          [loading]="loading()"
+          (passwordSubmit)="passwordSubmit.emit($event)"
+        />
+      }
+      @case (2) {
+        <ui-two-factor-code-step
+          [texts]="allTexts()"
+          [loading]="loading()"
+          [invalid]="codeInvalid()"
+          [qrCode]="qrCode()"
+          [recoveryCode]="recoveryCode()"
+          [image]="codeImage()"
+          (codeSubmit)="codeSubmit.emit($event)"
+          (back)="back.emit()"
+          (recoveryCodeCopied)="recoveryCodeCopied.emit()"
+          (copyFailed)="copyFailed.emit()"
+        />
+      }
+      @case (3) {
+        <h2 id="ui-two-factor-title" class="title">{{ allTexts().successTitle }}</h2>
+        <p class="description">{{ allTexts().successDescription }}</p>
+        @if (successImage(); as image) {
+          <img class="success-image" [src]="image" alt="" />
+        }
+        <div class="actions">
+          <button ui-button type="button" variant="primary" size="lg" (click)="close.emit()">
+            {{ allTexts().finish }}
+          </button>
+        </div>
+      }
+    }
+  </div>
+</ui-modal>

@@ -9,25 +9,7 @@
       }
     </div>
     <div class="actions">
-      @if (status()) {
-        <strong class="status" [class]="status()?.style">
-          {{ status()?.title }}
-        </strong>
-      }
-      <button
-        ui-button
-        type="button"
-        variant="expand"
-        [attr.aria-expanded]="open()"
-        (click)="toggleOpen()"
-      >
-        <img
-          [ngSrc]="open() ? imgExpandBtn().open : imgExpandBtn().closed"
-          alt="image btn expand"
-          width="14"
-          height="14"
-        />
-      </button>
+      <ng-content />
     </div>
   </div>
   @if (open()) {

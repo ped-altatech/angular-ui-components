@@ -1,0 +1,7 @@
+<nav class="header">
+  @for (item of pages(); track $index) {
+    <button type="button" class="button">
+      <a [routerLink]="item.link">{{ item.page }}</a>
+    </button>
+  }
+</nav>
